@@ -6,7 +6,7 @@
    "source": "openalex"
   },
   "http://doi.org/10.1007/s10470-016-0827-9": {
-   "citations": 2,
+   "citations": 3,
    "doi": "10.1007/s10470-016-0827-9",
    "source": "openalex"
   },
@@ -26,17 +26,17 @@
    "source": "openalex"
   },
   "http://doi.org/10.1007/s10617-019-09223-4": {
-   "citations": 33,
+   "citations": 45,
    "doi": "10.1007/s10617-019-09223-4",
    "source": "openalex"
   },
   "http://doi.org/10.1007/s10617-024-09288-w": {
-   "citations": 0,
+   "citations": 1,
    "doi": "10.1007/s10617-024-09288-w",
    "source": "openalex"
   },
   "http://doi.org/10.1007/s10617-024-09292-0": {
-   "citations": 1,
+   "citations": 4,
    "doi": "10.1007/s10617-024-09292-0",
    "source": "openalex"
   },
@@ -46,7 +46,7 @@
    "source": "openalex"
   },
   "http://doi.org/10.1016/j.jpdc.2010.10.002": {
-   "citations": 12,
+   "citations": 17,
    "doi": "10.1016/j.jpdc.2010.10.002",
    "source": "openalex"
   },
@@ -56,7 +56,7 @@
    "source": "openalex"
   },
   "http://doi.org/10.1016/j.mejo.2017.08.010": {
-   "citations": 21,
+   "citations": 29,
    "doi": "10.1016/j.mejo.2017.08.010",
    "source": "openalex"
   },
@@ -66,12 +66,12 @@
    "source": "openalex"
   },
   "http://doi.org/10.1016/j.sysarc.2016.01.005": {
-   "citations": 16,
+   "citations": 20,
    "doi": "10.1016/j.sysarc.2016.01.005",
    "source": "openalex"
   },
   "http://doi.org/10.1016/j.sysarc.2019.01.006": {
-   "citations": 17,
+   "citations": 22,
    "doi": "10.1016/j.sysarc.2019.01.006",
    "source": "openalex"
   },
@@ -81,12 +81,12 @@
    "source": "openalex"
   },
   "http://doi.org/10.1016/j.vlsi.2004.03.003": {
-   "citations": 519,
+   "citations": 648,
    "doi": "10.1016/j.vlsi.2004.03.003",
    "source": "openalex"
   },
   "http://doi.org/10.1049/cdt2.12017": {
-   "citations": 16,
+   "citations": 19,
    "doi": "10.1049/cdt2.12017",
    "source": "openalex"
   },
@@ -96,42 +96,42 @@
    "source": "openalex"
   },
   "http://doi.org/10.1049/iet-cdt:20070111": {
-   "citations": 57,
+   "citations": 69,
    "doi": "10.1049/iet-cdt:20070111",
    "source": "openalex"
   },
   "http://doi.org/10.1049/ip-com:20030589": {
-   "citations": 3,
+   "citations": 6,
    "doi": "10.1049/ip-com:20030589",
    "source": "openalex"
   },
   "http://doi.org/10.1109/13.925805": {
-   "citations": 69,
+   "citations": 74,
    "doi": "10.1109/13.925805",
    "source": "openalex"
   },
   "http://doi.org/10.1109/access.2020.3000457": {
-   "citations": 25,
+   "citations": 29,
    "doi": "10.1109/access.2020.3000457",
    "source": "openalex"
   },
   "http://doi.org/10.1109/access.2020.3025206": {
-   "citations": 8,
+   "citations": 10,
    "doi": "10.1109/access.2020.3025206",
    "source": "openalex"
   },
   "http://doi.org/10.1109/access.2021.3127468": {
-   "citations": 8,
+   "citations": 11,
    "doi": "10.1109/access.2021.3127468",
    "source": "openalex"
   },
   "http://doi.org/10.1109/access.2023.3336565": {
-   "citations": 4,
+   "citations": 7,
    "doi": "10.1109/access.2023.3336565",
    "source": "openalex"
   },
   "http://doi.org/10.1109/access.2024.3416812": {
-   "citations": 19,
+   "citations": 29,
    "doi": "10.1109/access.2024.3416812",
    "source": "openalex"
   },
@@ -146,7 +146,7 @@
    "source": "openalex"
   },
   "http://doi.org/10.1109/mdat.2023.3277813": {
-   "citations": 5,
+   "citations": 7,
    "doi": "10.1109/mdat.2023.3277813",
    "source": "openalex"
   },
@@ -161,12 +161,12 @@
    "source": "openalex"
   },
   "http://doi.org/10.1109/mdt.2010.106": {
-   "citations": 152,
+   "citations": 173,
    "doi": "10.1109/mdt.2010.106",
    "source": "openalex"
   },
   "http://doi.org/10.1109/mdt.2010.116": {
-   "citations": 27,
+   "citations": 31,
    "doi": "10.1109/mdt.2010.116",
    "source": "openalex"
   },
@@ -176,7 +176,7 @@
    "source": "openalex"
   },
   "http://doi.org/10.1109/tc.2012.123": {
-   "citations": 23,
+   "citations": 25,
    "doi": "10.1109/tc.2012.123",
    "source": "openalex"
   },
@@ -186,12 +186,12 @@
    "source": "openalex"
   },
   "http://doi.org/10.1109/tcsi.2021.3104644": {
-   "citations": 13,
+   "citations": 18,
    "doi": "10.1109/tcsi.2021.3104644",
    "source": "openalex"
   },
   "http://doi.org/10.1109/tcsi.2022.3204932": {
-   "citations": 8,
+   "citations": 12,
    "doi": "10.1109/tcsi.2022.3204932",
    "source": "openalex"
   },
@@ -201,87 +201,87 @@
    "source": "openalex"
   },
   "http://doi.org/10.1109/tcsii.2022.3223925": {
-   "citations": 6,
+   "citations": 10,
    "doi": "10.1109/tcsii.2022.3223925",
    "source": "openalex"
   },
   "http://doi.org/10.1109/tetc.2016.2593640": {
-   "citations": 9,
+   "citations": 15,
    "doi": "10.1109/tetc.2016.2593640",
    "source": "openalex"
   },
   "http://doi.org/10.1109/tns.2024.3378689": {
-   "citations": 6,
+   "citations": 7,
    "doi": "10.1109/tns.2024.3378689",
    "source": "openalex"
   },
   "http://doi.org/10.1109/tns.2024.3378807": {
-   "citations": 5,
+   "citations": 7,
    "doi": "10.1109/tns.2024.3378807",
    "source": "openalex"
   },
   "http://doi.org/10.1109/tns.2025.3585859": {
-   "citations": 1,
+   "citations": 2,
    "doi": "10.1109/tns.2025.3585859",
    "source": "openalex"
   },
   "http://doi.org/10.1109/tvlsi.2013.2276538": {
-   "citations": 4,
+   "citations": 6,
    "doi": "10.1109/tvlsi.2013.2276538",
    "source": "openalex"
   },
   "http://doi.org/10.1109/tvlsi.2014.2331135": {
-   "citations": 13,
+   "citations": 17,
    "doi": "10.1109/tvlsi.2014.2331135",
    "source": "openalex"
   },
   "http://doi.org/10.1145/2362374.2362381": {
-   "citations": 6,
+   "citations": 10,
    "doi": "10.1145/2362374.2362381",
    "source": "openalex"
   },
   "http://doi.org/10.1145/2442116.2442125": {
-   "citations": 42,
+   "citations": 45,
    "doi": "10.1145/2442116.2442125",
    "source": "openalex"
   },
   "http://doi.org/10.1145/3328755": {
-   "citations": 4,
+   "citations": 6,
    "doi": "10.1145/3328755",
    "source": "openalex"
   },
   "http://doi.org/10.1145/3458511": {
-   "citations": 2,
+   "citations": 5,
    "doi": "10.1145/3458511",
    "source": "openalex"
   },
   "http://doi.org/10.1166/jolpe.2014.1332": {
-   "citations": 15,
+   "citations": 16,
    "doi": "10.1166/jolpe.2014.1332",
    "source": "openalex"
   },
   "http://doi.org/10.1166/jolpe.2017.1502": {
-   "citations": 0,
+   "citations": 2,
    "doi": "10.1166/jolpe.2017.1502",
    "source": "openalex"
   },
   "http://doi.org/10.14209/jcis.2005.10": {
-   "citations": 0,
+   "citations": 1,
    "doi": "10.14209/jcis.2005.10",
    "source": "openalex"
   },
   "http://doi.org/10.1561/1000000060": {
-   "citations": 7,
+   "citations": 10,
    "doi": "10.1561/1000000060",
    "source": "openalex"
   },
   "http://doi.org/10.29292/jics.v16i2.485": {
-   "citations": 3,
+   "citations": 5,
    "doi": "10.29292/jics.v16i2.485",
    "source": "openalex"
   },
   "http://doi.org/10.29292/jics.v19i2.846": {
-   "citations": 2,
+   "citations": 3,
    "doi": "10.29292/jics.v19i2.846",
    "source": "openalex"
   },
@@ -301,17 +301,17 @@
    "source": "openalex"
   },
   "http://doi.org/10.29292/jics.v3i1.278": {
-   "citations": 16,
+   "citations": 20,
    "doi": "10.29292/jics.v3i1.278",
    "source": "openalex"
   },
   "http://doi.org/10.29292/jics.v3i1.281": {
-   "citations": 14,
+   "citations": 16,
    "doi": "10.29292/jics.v3i1.281",
    "source": "openalex"
   },
   "http://doi.org/10.29292/jics.v4i1.293": {
-   "citations": 5,
+   "citations": 6,
    "doi": "10.29292/jics.v4i1.293",
    "source": "openalex"
   },
@@ -326,7 +326,7 @@
    "source": "openalex"
   },
   "http://doi.org/10.48550/arxiv.2007.07829": {
-   "citations": 5,
+   "citations": 19,
    "doi": "10.48550/arxiv.2007.07829",
    "source": "openalex"
   }
@@ -334,7 +334,7 @@
  "dois_found": 66,
  "dois_resolved": 66,
  "dois_reused": 0,
- "generated": "2026-10-07T20:11:50Z",
- "total_citations": 1333,
+ "generated": "2026-12-04T17:03:14Z",
+ "total_citations": 1647,
  "unresolved": []
 }
