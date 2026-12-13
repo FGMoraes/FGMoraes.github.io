@@ -349,20 +349,6 @@ ul.spaced li + li{ margin-top:var(--space-4); }
 /* =========================================================================
    9. NOTICIAS
    ========================================================================= */
-/* selo do premio numa coluna estreita a esquerda; lista ocupa o resto */
-.news-row{ display:flex; align-items:flex-start; gap:var(--space-5); }
-.news-aside{ flex:0 0 11rem; }
-.news-aside img{
-  width:100%;
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-}
-.news-aside figcaption{
-  margin-top:var(--space-2);
-  font-size:8.5pt; line-height:1.25;
-  color:#6a6a6a;
-  text-align:center;
-}
 .news-list{
   flex:1 1 auto; min-width:0;
   max-height:15rem;
@@ -428,9 +414,6 @@ ul.spaced li + li{ margin-top:var(--space-4); }
   .dropdown-content{ min-width:0; background:var(--wash); }
   .dropdown-content a{ padding-inline-start:var(--space-5); }
 
-  /* selo do premio abaixo da lista de noticias */
-  .news-row{ flex-direction:column; }
-  .news-aside{ flex:0 0 auto; order:2; align-self:center; max-width:10rem; }
 }
 </style>
 
@@ -816,15 +799,9 @@ document.addEventListener("DOMContentLoaded", function () {
   <section id="news">
     <div class="container">
       <h2>News</h2>
-      <div class="news-row">
-        <figure class="news-aside">
-          <a data-figs="premio_sbc.jpg" title="Pesquisador Homenageado da CECCI/SBC, 2026"><img loading="lazy" src="img/premio_sbc.jpg" alt="Pesquisador Homenageado da CECCI/SBC, 2026"></a>
-          <figcaption>Pesquisador Homenageado<br>CECCI / SBC &mdash; 2026 &mdash; <a href="https://www.linkedin.com/posts/cecci-service-awards-2026-a-sociedade-brasileira-share-7501610116421513217-NwbS/">link</a></figcaption>
-        </figure>
-
-        <div class="news-list" role="region" aria-label="Latest news items">
+      <div class="news-list" role="region" aria-label="Latest news items">
           <ul>
-            <li>September/26 &mdash; <a href="https://portal.pucrs.br/noticias/ensino/professor-pucrs-recebe-cecci-service-awards-2026/">Professor da PUCRS recebe CECCI Service Awards 2026, da Sociedade Brasileira de Computação</a></li>
+            <li>September/26 &mdash; <strong>Pesquisador Homenageado</strong>, CECCI / SBC 2026 &mdash; <a href="https://portal.pucrs.br/noticias/ensino/professor-pucrs-recebe-cecci-service-awards-2026/">Professor da PUCRS recebe CECCI Service Awards 2026, da Sociedade Brasileira de Computação</a> (<a href="https://www.linkedin.com/posts/cecci-service-awards-2026-a-sociedade-brasileira-share-7501610116421513217-NwbS/">LinkedIn</a>)</li>
             <li>September/26 &mdash; <strong>14<sup>o</sup> Prêmio José Camargo da Costa</strong> &mdash; Concurso de Teses da SBMicro na área Projeto, CAD e Teste de Circuitos Integrados, SBMICRO &mdash; <a href="./frames/adv_thesis.html#angelo">Angelo Elias Dal Zotto</a></li>
             <li>September/26 &mdash; GAPH group at Chip in Sampa
               <a data-fotos="chip_in_sampa.jpeg"><img loading="lazy" alt="GAPH group at Chip in Sampa" src="img/chip_in_sampa.jpg"></a></li>
@@ -837,7 +814,6 @@ document.addEventListener("DOMContentLoaded", function () {
               <a data-figs="diploma.jpg"><img loading="lazy" alt="PUCRS medal" data-figs="medalha_transparente_pequena.png"></a></li>
             <li>September/19 &mdash; SBCCI'19 Best Paper Finalist: <strong>Fine-grain Temperature Monitoring for Many-Core Systems</strong>.</li>
           </ul>
-        </div>
       </div>
     </div>
   </section>
