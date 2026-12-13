@@ -20,7 +20,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Roboto+Slab:wght@700&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@700&amp;display=swap">
 
   <!-- Localizacao dos arquivos (repositorio, figuras, fotos): ver nsesd.js.
        Deve vir antes do script abaixo: seu DOMContentLoaded converte os
@@ -48,10 +48,10 @@
   --line:#E5E7EB;
   --line-soft:#F1F5F9;
   /* fontes */
-  --font-body:'Lato', sans-serif;
+  --font-body:Inter, system-ui, sans-serif;
   --font-ui:Inter, system-ui, sans-serif;
   --font-display:'Space Grotesk', sans-serif;
-  --font-serif:'Roboto Slab', serif;
+  --font-serif:'Space Grotesk', sans-serif;   /* titulos dos cartoes (h3) */
   /* medidas */
   --radius:10px;
   --radius-lg:14px;
@@ -266,7 +266,7 @@ a.stat:hover .stat-label{ color:var(--primary); text-decoration:underline; }
   border:1px solid var(--border);
   border-radius:var(--radius);
   box-shadow:0 6px 14px rgba(0,0,0,.12);
-  font-size:11pt;
+  font-size:10.5pt;
   overflow:auto;
   transition:transform .2s ease, box-shadow .2s ease;
 }
@@ -336,7 +336,7 @@ ul.spaced li + li{ margin-top:var(--space-4); }
 .pub-row[hidden]{ display:none; }
 .pub-year{ flex:0 0 48px; font-family:var(--font-display); font-weight:700; color:var(--subtle); }
 .pub-body{ flex:1 1 420px; min-width:0; }
-.pub-body a{ font-size:16px; font-weight:600; line-height:1.45; color:var(--ink); }
+.pub-body a{ font-size:15px; font-weight:600; line-height:1.45; color:var(--ink); }
 .pub-body a:hover{ color:var(--primary); }
 .pub-venue{ margin-top:4px; font-size:14px; color:var(--muted); }
 .pub-tag{
@@ -398,6 +398,8 @@ ul.spaced li + li{ margin-top:var(--space-4); }
   padding-block:40px;
 }
 .footer-title{ color:#fff; font-weight:600; }
+.footer-address{ display:flex; align-items:center; gap:14px; }
+.footer-crest{ width:auto; height:72px; }
 .last-update{ align-self:flex-end; color:#94A3B8; }
 
 /* =========================================================================
@@ -876,10 +878,13 @@ document.addEventListener("DOMContentLoaded", function () {
       fernando.moraes [at] pucrs.br<br>
       +55 51 3353 8717
     </div>
-    <div class="footer-col">
-      <div class="footer-title">PUCRS — School of Technology</div>
-      Av. Ipiranga 6681, Building 32<br>
-      Porto Alegre, RS, Brazil, 90619-900
+    <div class="footer-col footer-address">
+      <a href="https://portal.pucrs.br/"><img class="footer-crest" src="img/pucrs-brasao-footer.png" alt="PUCRS" width="50" height="72"></a>
+      <div>
+        <div class="footer-title">PUCRS — School of Technology</div>
+        Av. Ipiranga 6681, Building 32<br>
+        Porto Alegre, RS, Brazil, 90619-900
+      </div>
     </div>
     <div class="footer-col last-update">Last update: <span id="last-update-date">December 13, 2026</span></div>
   </div>
