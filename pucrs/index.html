@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- GERADO por make_pucrs.py a partir do index.html do repositorio. Nao editar a mao. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fernando Gehm Moraes</title>
+  <meta name="description" content="Fernando Gehm Moraes — Full Professor at PUCRS, Brazil. Research in RISC-V processors, Microelectronics, Manycores, NoCs, and Security.">
+  <link rel="icon" type="image/jpg" href="https://nsesd.pucrs.br/moraes/figs/fer_icon.jpg">
+
+  <!-- Previa ao compartilhar o link (WhatsApp, LinkedIn, e-mail...) -->
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://fgmoraes.github.io/">
+  <meta property="og:title" content="Fernando Gehm Moraes — Full Professor, PUCRS">
+  <meta property="og:description" content="RISC-V processors, microelectronics, many-cores, networks-on-chip, and hardware security. School of Technology, PUCRS, Brazil.">
+  <meta property="og:image" content="https://fgmoraes.github.io/img/fer2_320.jpg">
+  <meta property="og:image:width" content="320">
+  <meta property="og:image:height" content="320">
+  <meta property="og:image:alt" content="Fernando Gehm Moraes">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@700&amp;display=swap">
+
+  <!-- Localizacao dos arquivos (repositorio, figuras, fotos): ver nsesd.js.
+       Deve vir antes do script abaixo: seu DOMContentLoaded converte os
+       data-figs/data-fotos em URLs absolutas antes dos nossos handlers. -->
+  <script>
+/* ---- nsesd.js (embutido por make_pucrs.py) ---- */
+/* ====================================================================
+   nsesd.js - ponto UNICO de configuracao dos caminhos do site.
+
+     load_repo(arquivo)         arquivo na raiz do repositorio (nome SEM ".pdf")
+     load_dissertacao(nome)     dissertacao  (nome SEM ".pdf")
+     load_tese(nome)            tese         (nome SEM ".pdf")
+     load_tcc(nome)             TCC          (nome SEM ".pdf")
+     load_doc(nome)             journal      (nome SEM ".pdf")
+     load_paper(nome)           conferencia  (nome SEM ".pdf")
+     load_photo(arquivo)        foto         (nome COM extensao)
+     load_fig(arquivo)          figura       (nome COM extensao)
+     load_mono(arquivo)         monografia   (nome COM extensao: .doc/.pdf/.ppt)
+     load_capa(arquivo)         capa de periodico (nome COM extensao)
+
+   E, para links/imagens estaticos, os atributos data-* abaixo, que
+   sao reescritos automaticamente na carga da pagina:
+
+     <img data-figs="doi.png" width="25" alt=" ">
+     <img data-fotos="defesa_ze.jpg" width="120" alt=" ">
+     <img data-capas="JICS.jpg" class="capa" alt=" ">
+     <a   data-fotos="defesa_ze.jpg">foto<\/a>
+     <a   data-doi="10.1109/TC.2026.3700461"><\/a>   (o logo DOI e inserido)
+   ==================================================================== */
+
+/* =============================== CONFIGURACAO =============================== */
+
+var PAGE_BASE = "https://nsesd.pucrs.br/moraes/";
+var DIR_REPO  = PAGE_BASE + "repo/";
+
+var DIR_MONOGRAFIAS  = DIR_REPO + "monografias/";
+var DIR_DISSERTACOES = DIR_REPO + "dissertacoes/";
+var DIR_TESES        = DIR_REPO + "teses/";
+var DIR_TCC          = DIR_REPO + "tcc/";
+var DIR_JOURNALS     = DIR_REPO + "journals/";
+var DIR_PAPERS       = DIR_REPO + "papers/";
+var DIR_FIGS         = PAGE_BASE + "figs/";
+var DIR_FOTOS        = PAGE_BASE + "fotos/";
+var DIR_CAPAS        = PAGE_BASE + "capas/";
+
+/* Base do DOI e largura, em pixels, do logo inserido por data-doi. */
+var DOI_BASE  = "https://doi.org/";
+var DOI_WIDTH = 20;
+
+/* ============================= FIM DA CONFIGURACAO ========================== */
+
+
+/* Abre qualquer URL em outra janela/aba. */
+function open_url(url) {
+  window.open(url, "_blank", "noopener");
+}
+
+function load_repo(file) { open_url(DIR_REPO + file + ".pdf"); }
+
+function load_mono(file) { open_url(DIR_MONOGRAFIAS + file); }
+
+function load_dissertacao(name) { open_url(DIR_DISSERTACOES + name + ".pdf"); }
+
+function load_tese(name) { open_url(DIR_TESES + name + ".pdf"); }
+
+function load_tcc(name) { open_url(DIR_TCC + name + ".pdf"); }
+
+function load_doc(name) { open_url(DIR_JOURNALS + name + ".pdf"); }
+
+function load_paper(name) { open_url(DIR_PAPERS + name + ".pdf"); }
+
+function load_photo(file) { open_url(DIR_FOTOS + file); }
+
+function load_fig(file) { open_url(DIR_FIGS + file); }
+
+function load_capa(file) { open_url(DIR_CAPAS + file); }
+
+/* Resolve os atributos data-* dos links e imagens estaticos.
+   Em <img> preenche o "src"; nos demais (<a>), o "href". */
+document.addEventListener("DOMContentLoaded", function () {
+  var BASE = {
+    "data-figs":  DIR_FIGS,
+    "data-fotos": DIR_FOTOS,
+    "data-capas": DIR_CAPAS
+  };
+
+  for (var name in BASE) {
+    var nodes = document.querySelectorAll("[" + name + "]");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      el.setAttribute(el.tagName === "IMG" ? "src" : "href",
+                      BASE[name] + el.getAttribute(name));
+    }
+  }
+
+  /* data-doi: monta o link para doi.org e, se o <a> estiver vazio,
+     insere o logo do DOI. */
+  var links = document.querySelectorAll("a[data-doi]");
+  for (var k = 0; k < links.length; k++) {
+    var a = links[k];
+    a.setAttribute("href", DOI_BASE + a.getAttribute("data-doi"));
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noopener");
+    if (a.firstChild) continue;                 // o <a> ja tem conteudo proprio
+    var img = document.createElement("img");
+    img.src   = DIR_FIGS + "doi.png";
+    img.width = DOI_WIDTH;
+    img.alt   = " ";
+    a.appendChild(img);
+  }
+});
+
+</script>
+
+<style>
+/* =========================================================================
+   1. VARIAVEIS E BASE
+   ========================================================================= */
+:root{
+  /* cores do site */
+  --primary:#003366;            /* azul escuro: titulos, destaques */
+  --navy:#0B2545;               /* azul mais escuro: fundo do header e do rodape */
+  --secondary:#f0f4f8;          /* hover do menu */
+  --accent:#4a90e2;             /* links, h2, menu */
+  --text:#333;
+  --wash:#f9f9f9;
+  --border:#ddd;
+  --band:#f4f7fa;               /* fundo das secoes pares */
+  /* paleta dos blocos novos (destaques, publicacoes) */
+  --ink:#111827;
+  --muted:#4B5563;
+  --subtle:#6B7280;
+  --line:#E5E7EB;
+  --line-soft:#F1F5F9;
+  /* fontes */
+  --font-body:Inter, system-ui, sans-serif;
+  --font-ui:Inter, system-ui, sans-serif;
+  --font-display:'Space Grotesk', sans-serif;
+  --font-serif:'Space Grotesk', sans-serif;   /* titulos dos cartoes (h3) */
+  /* medidas */
+  --radius:10px;
+  --radius-lg:14px;
+  --space-2:0.5rem;
+  --space-3:0.75rem;
+  --space-4:1rem;
+  --space-5:1.2rem;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ height:100%; }
+body{
+  min-height:100%;
+  font-family:var(--font-body);
+  font-size:11pt;
+  line-height:1.35;
+  color:var(--text);
+  background:#fff;
+}
+
+a{ color:var(--accent); text-decoration:none; transition:color .2s ease; }
+a:hover{ color:var(--primary); text-decoration:underline; }
+a:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
+
+img{ display:block; max-width:100%; }
+
+h2{
+  font-size:18pt;
+  color:var(--accent);
+  border-bottom:2px solid var(--accent);
+  padding-bottom:var(--space-2);
+  margin-bottom:var(--space-3);
+}
+h3{
+  font-family:var(--font-serif);
+  font-size:15pt;
+  color:var(--primary);
+  margin-bottom:var(--space-2);
+}
+
+/* =========================================================================
+   2. LAYOUT
+   ========================================================================= */
+.container{ width:95%; margin-inline:auto; }
+
+section{ padding-block:var(--space-5); }
+section:nth-of-type(even){ background:var(--band); }
+
+.grid{ display:grid; gap:var(--space-5); }
+.grid.cols-2{ grid-template-columns:repeat(2,1fr); }
+.grid.cols-4{ grid-template-columns:repeat(4,1fr); }
+
+/* =========================================================================
+   3. HEADER (foto + nome)
+   ========================================================================= */
+.site-header{
+  background:var(--navy);
+  color:#fff;
+  padding-block:var(--space-5);
+}
+.header-content{
+  display:flex;
+  align-items:center;
+  gap:2.5rem;
+}
+.header-photo{
+  flex:0 0 auto;
+  width:160px; height:160px;
+  border-radius:50%;
+  object-fit:cover; object-position:50% 30%;
+  border:4px solid rgba(255,255,255,0.9);
+  box-shadow:0 6px 20px rgba(0,0,0,0.25);
+}
+.header-title{
+  flex:1 1 0; min-width:0;
+  display:flex; flex-direction:column; gap:12px;
+  font-family:var(--font-ui);
+}
+.header-eyebrow{
+  font-size:14px; font-weight:600;
+  letter-spacing:0.08em; text-transform:uppercase;
+  color:#93C5FD;
+}
+.header-title h1{
+  font-family:var(--font-display); font-weight:700;
+  font-size:clamp(28px, 20px + 3vw, 52px); line-height:1.05;
+  color:#fff;
+}
+.header-eyebrow a{ color:inherit; }
+.header-eyebrow a:hover{ color:#fff; }
+.header-meta{ font-size:15px; color:#CBD5E1; }
+.header-meta a{ color:#a9cfff; }
+.header-meta a:hover{ color:#fff; }
+
+/* =========================================================================
+   4. DESTAQUES (numeros)
+   ========================================================================= */
+#highlights{ padding-block:var(--space-4) 0; }
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  box-shadow:0 8px 24px rgba(11,37,69,0.08);
+  font-family:var(--font-ui);
+}
+.stat{
+  display:block;
+  padding:22px 24px;
+  background:#fff;
+  color:inherit;
+  transition:background .2s ease;
+}
+a.stat:hover{ background:var(--line-soft); text-decoration:none; }
+a.stat:hover .stat-label{ color:var(--primary); text-decoration:underline; }
+.stat-num{
+  font-family:var(--font-display); font-size:34px; font-weight:700; line-height:1.2;
+  color:var(--primary);
+}
+.stat-label{ font-size:14px; color:var(--muted); }
+
+/* =========================================================================
+   5. ICONES DOS PERFIS
+   ========================================================================= */
+.ext-links{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  justify-items:center;
+  align-items:center;
+  column-gap:1.5rem;
+  width:min(95%,82rem);
+  margin-inline:auto;
+  list-style:none;
+}
+.ext-links img{
+  width:auto; height:auto; max-height:2.4rem;
+  margin-inline:auto;
+  transition:transform .3s ease;
+}
+.ext-links img:hover{ transform:scale(1.25); }
+
+/* =========================================================================
+   6. MENU PRINCIPAL (sticky + dropdown)
+   ========================================================================= */
+.main-nav{
+  position:sticky; top:0; z-index:999;
+  background:#fff;
+  border-bottom:1px solid var(--border);
+}
+.main-nav ul{
+  display:grid;
+  grid-template-columns:repeat(6,auto);
+  justify-content:center;
+  column-gap:1.5rem;
+  list-style:none;
+}
+.main-nav li{ position:relative; }
+.main-nav a,
+.main-nav span{
+  display:block;
+  padding:var(--space-2);
+  color:var(--accent);
+  font-weight:700;
+}
+.main-nav span:focus-visible{ outline:3px solid var(--accent); outline-offset:-3px; }
+
+/* botao hamburguer: so aparece em telas estreitas */
+.nav-toggle{
+  display:none;
+  width:100%;
+  padding:var(--space-2);
+  border:0;
+  background:none;
+  font:inherit; font-weight:700;
+  color:var(--accent);
+  text-align:left;
+  cursor:pointer;
+}
+
+.dropdown > span{ cursor:pointer; }
+.dropdown > span::after{ content:" ▼"; font-size:10pt; }
+.dropdown-content{
+  display:none;
+  position:absolute; inset-block-start:100%; z-index:200;
+  min-width:14rem;
+  background:#fff;
+  border:1px solid var(--border);
+  box-shadow:0 6px 14px rgba(0,0,0,.12);
+}
+.dropdown-content a{ padding:var(--space-3) var(--space-4); color:#000; font-weight:400; }
+
+/* aberto por clique/toque (classe controlada pelo script) */
+.dropdown-active .dropdown-content{ display:block; }
+.dropdown-active > span{ background:var(--secondary); }
+
+@media (hover:hover){
+  .main-nav li:hover > a,
+  .main-nav li:hover > span{ background:var(--secondary); }
+  .dropdown:hover .dropdown-content{ display:block; }
+}
+
+/* =========================================================================
+   7. CARTOES (About, Research, Repositories)
+   ========================================================================= */
+.card{
+  position:relative; z-index:1;   /* abaixo do menu sticky */
+  padding:var(--space-5);
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:0 6px 14px rgba(0,0,0,.12);
+  font-size:10.5pt;
+  overflow:auto;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.card:hover{
+  transform:translateY(-6px) scale(1.03);
+  box-shadow:0 10px 22px rgba(0,0,0,.6);
+}
+
+.card--tight{ height:210px; overflow-y:auto; }
+/* cartao so com imagem: imagem centralizada; max-height (e nao height)
+   para a imagem nao ser achatada em telas estreitas */
+.card--tight > a{ display:grid; place-items:center; height:100%; }
+.card--tight img{ width:auto; height:auto; max-height:190px; margin-top:-10px; }
+
+/* cartao de figura (rotacao de fotos do About): imagem encosta na borda */
+.card--figure{ padding:0; overflow:hidden; }
+
+#about .card--tight ul li{ margin-left:6px; }
+ul.spaced li + li{ margin-top:var(--space-4); }
+
+/* ultimo cartao do About (figura) mais estreito, so em telas largas */
+@media (min-width:64.01rem){
+  #about .grid.cols-4{ grid-template-columns:repeat(3,1.13fr) .61fr; }
+}
+
+/* rotacao de imagens: so o slide ativo aparece */
+.ri-rotator{ position:relative; height:100%; }
+.ri-slide{ display:none; }
+.ri-slide.is-active{ display:block; }
+.card--figure img.ri-slide{
+  width:100%; height:100%; max-width:none; max-height:none;
+  margin:0;
+  object-fit:contain; object-position:center;
+}
+
+/* =========================================================================
+   8. PUBLICACOES SELECIONADAS
+   ========================================================================= */
+#selected-pubs{ font-family:var(--font-ui); }
+.pubs-bar{
+  display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;
+  margin-top:var(--space-3);
+}
+.pubs-more{ font-size:15px; font-weight:600; }
+.pub-filters{ display:flex; flex-wrap:wrap; gap:8px; }
+.pub-filters button{
+  padding:8px 16px;
+  border:1px solid #D1D5DB; border-radius:999px;
+  background:#fff; color:#374151;
+  font:inherit; font-size:14px; font-weight:600;
+  cursor:pointer;
+}
+.pub-filters button.on{ border-color:var(--primary); background:var(--primary); color:#fff; }
+
+.pub-list{
+  margin-top:var(--space-4);
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+}
+.pub-row{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 20px;
+  padding:18px 22px;
+  border-bottom:1px solid var(--line-soft);
+}
+.pub-row:last-child{ border-bottom:0; }
+.pub-row[hidden]{ display:none; }
+.pub-year{ flex:0 0 48px; font-family:var(--font-display); font-weight:700; color:var(--subtle); }
+.pub-body{ flex:1 1 420px; min-width:0; }
+.pub-body a{ font-size:15px; font-weight:600; line-height:1.45; color:var(--ink); }
+.pub-body a:hover{ color:var(--primary); }
+.pub-venue{ margin-top:4px; font-size:14px; color:var(--muted); }
+.pub-tag{
+  padding:4px 10px;
+  border-radius:999px;
+  background:#EEF2FF; color:#3730A3;
+  font-size:12px; font-weight:600;
+}
+
+/* =========================================================================
+   9. NOTICIAS
+   ========================================================================= */
+.news-list{
+  flex:1 1 auto; min-width:0;
+  max-height:15rem;
+  padding:var(--space-5);
+  overflow:auto;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  font-size:10pt; line-height:1;
+}
+.news-list ul{ list-style:disc; padding-inline-start:1.25rem; }
+.news-list li{ padding-block:.45rem; border-bottom:1px solid #eee; }
+.news-list li:last-child{ border-bottom:0; }
+.news-list img{
+  display:inline;
+  height:1.875rem;
+  margin-inline-start:.5rem;
+  vertical-align:middle;
+}
+
+/* =========================================================================
+   10. TELAS MENORES
+   ========================================================================= */
+/* <= 64rem: tablets */
+@media (max-width:64rem){
+  h2{ font-size:clamp(14pt, 12pt + 1.2vw, 18pt); }
+  .grid.cols-2,
+  .grid.cols-4{ grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); }
+
+  .site-header{ padding-block:var(--space-4); }
+
+  .main-nav ul{ grid-template-columns:repeat(4,auto); column-gap:1rem; }
+  .dropdown-content{ position:static; border:none; box-shadow:none; }
+}
+
+/* <= 48rem: celulares */
+@media (max-width:48rem){
+  /* header empilhado e centralizado */
+  .site-header{ padding-block:var(--space-3); }
+  .header-content{ flex-direction:column; gap:var(--space-2); text-align:center; }
+  .header-photo{ width:110px; height:110px; }
+  .header-title{ width:100%; gap:8px; }
+  .header-eyebrow{ font-size:12px; }
+  .header-meta{ font-size:13px; }
+
+  /* icones: 2 por linha */
+  .ext-links{ grid-template-columns:repeat(2,1fr); width:100%; row-gap:var(--space-3); }
+
+  /* menu vertical, aberto pelo botao; submenus so por clique */
+  .nav-toggle{ display:block; }
+  .main-nav ul{ display:none; }
+  .main-nav.nav-open ul{
+    display:block;
+    max-height:70vh; overflow-y:auto;
+    border-top:1px solid var(--border);
+  }
+  .main-nav li{ border-bottom:1px solid #eee; }
+  .main-nav li:last-child{ border-bottom:0; }
+  .main-nav a,
+  .main-nav span{ padding:var(--space-3) var(--space-2); }
+  .main-nav .dropdown:hover > .dropdown-content{ display:none; }
+  .main-nav .dropdown.dropdown-active > .dropdown-content{ display:block; }
+  .dropdown-content{ min-width:0; background:var(--wash); }
+  .dropdown-content a{ padding-inline-start:var(--space-5); }
+
+}
+</style>
+
+<script>
+"use strict";
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* --- Links externos abrem em outra aba --------------------------------
+     Roda depois do nsesd.js, que ja converteu data-figs/data-fotos em
+     href absolutos para nsesd.pucrs.br. */
+  document.querySelectorAll('a[href^="http"]:not([href^="https://fgmoraes.github.io/"])').forEach(function (a) {
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noopener");
+  });
+
+  /* --- About: rotacao das fotos (chip / word cloud) ---------------------- */
+  var slides = document.querySelectorAll("#riRotator .ri-slide");
+  if (slides.length) {
+    var idx = 0;
+    setInterval(function () {
+      idx = (idx + 1) % slides.length;
+      slides.forEach(function (el, j) { el.classList.toggle("is-active", j === idx); });
+    }, 3000);
+  }
+
+  /* --- Publicacoes: filtro por tema --------------------------------------- */
+  var filterBtns = document.querySelectorAll("#selected-pubs .pub-filters button");
+  var pubRows    = document.querySelectorAll("#selected-pubs .pub-row");
+  filterBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.dataset.filter;
+      filterBtns.forEach(function (o) { o.classList.toggle("on", o === b); });
+      pubRows.forEach(function (r) { r.hidden = !(f === "All" || r.dataset.tag === f); });
+    });
+  });
+
+  /* --- Menu: dropdowns e botao hamburguer -------------------------------- */
+  var nav       = document.querySelector(".main-nav");
+  var navToggle = document.querySelector(".nav-toggle");
+
+  function closeAllDropdowns() {
+    document.querySelectorAll(".main-nav .dropdown.dropdown-active").forEach(function (d) {
+      d.classList.remove("dropdown-active");
+      d.querySelector("span").setAttribute("aria-expanded", "false");
+    });
+  }
+
+  document.querySelectorAll(".main-nav .dropdown").forEach(function (dropdown) {
+    var trigger = dropdown.querySelector("span");
+    // o gatilho e um <span>: precisa de role/tabindex para foco e teclado
+    trigger.setAttribute("role", "button");
+    trigger.setAttribute("tabindex", "0");
+    trigger.setAttribute("aria-expanded", "false");
+
+    trigger.addEventListener("click", function (event) {
+      event.preventDefault();
+      var isActive = dropdown.classList.contains("dropdown-active");
+      closeAllDropdowns();
+      if (!isActive) {
+        dropdown.classList.add("dropdown-active");
+        trigger.setAttribute("aria-expanded", "true");
+      }
+    });
+    // Enter e espaco abrem/fecham, como num <button>
+    trigger.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        trigger.click();
+      }
+    });
+  });
+
+  // Esc fecha o submenu e devolve o foco ao gatilho
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    var open = document.querySelector(".main-nav .dropdown.dropdown-active");
+    closeAllDropdowns();
+    if (open) open.querySelector("span").focus();
+  });
+
+  navToggle.addEventListener("click", function () {
+    var isOpen = nav.classList.toggle("nav-open");
+    navToggle.setAttribute("aria-expanded", isOpen);
+    if (!isOpen) closeAllDropdowns();
+  });
+
+  // clique fora do menu fecha menu e submenus
+  document.addEventListener("click", function (event) {
+    if (event.target.closest(".main-nav")) return;
+    closeAllDropdowns();
+    nav.classList.remove("nav-open");
+    navToggle.setAttribute("aria-expanded", "false");
+  });
+});
+</script>
+</head>
+
+<body>
+
+<!-- ======================= Header ======================= -->
+<header class="site-header">
+  <div class="container header-content">
+    <img class="header-photo" src="https://fgmoraes.github.io/img/fer2_320.jpg" alt="Fernando Gehm Moraes" width="160" height="160">
+    <div class="header-title">
+      <p class="header-eyebrow">Full Professor &middot; <a href="https://portal.pucrs.br/">PUCRS</a> &middot; <a href="https://portal.pucrs.br/ensino/mestrado-e-doutorado/ciencia-da-computacao/">PPGCC</a> &middot; <a href="https://portal.pucrs.br/ensino/escola-politecnica/">School of Technology</a></p>
+      <h1>Fernando Gehm Moraes</h1>
+      <p class="header-meta">CNPq Research Productivity Grant, Level A &middot; IEEE Senior Member &middot;
+        <a href="https://www.pucrs.br/pesquisadores/fernando-gehm-moraes/">PUCRS Researchers Profile</a> &middot;
+        <a href="https://nsesd.pucrs.br/en/index.html">NSESD</a> &middot;
+        <a href="http://dgp.cnpq.br/dgp/espelhogrupo/763059">GAPH</a></p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ======================= Destaques ======================= -->
+  <!-- Os numeros com data-stat sao gerados por update_stats.py (le as listas em frames/) -->
+  <section id="highlights" aria-label="Highlights">
+    <div class="container stats">
+      <a class="stat" href="https://fgmoraes.github.io/frames/pub_journals.html"><div class="stat-num" data-stat="journals">66</div><div class="stat-label">journal articles</div></a>
+      <a class="stat" href="https://fgmoraes.github.io/frames/pub_conferences.html"><div class="stat-num" data-stat="conferences">295</div><div class="stat-label">conference papers</div></a>
+      <a class="stat" href="https://fgmoraes.github.io/frames/adv_thesis.html"><div class="stat-num" data-stat="phd">24</div><div class="stat-label">Ph.D. advisees</div></a>
+      <a class="stat" href="https://fgmoraes.github.io/frames/adv_master.html"><div class="stat-num" data-stat="msc">40</div><div class="stat-label">M.Sc. advisees</div></a>
+      <a class="stat" href="https://fgmoraes.github.io/frames/adv_tcc.html"><div class="stat-num" data-stat="tcc">40</div><div class="stat-label">B.Sc. advisees (TCC)</div></a>
+      <div class="stat"><div class="stat-num">800+</div><div class="stat-label">citations of HERMES NoC</div></div>
+    </div>
+  </section>
+
+  <!-- ======================= Perfis ======================= -->
+  <section aria-label="Academic profiles">
+    <div class="container">
+      <ul class="ext-links">
+        <li><a href="https://lattes.cnpq.br/2509301929350826"><img alt="Lattes" data-figs="logo_lattes.jpg"></a></li>
+        <li><a href="https://scholar.google.com/citations?user=XNjum_8AAAAJ"><img alt="Google Scholar" data-figs="logo_google.svg"></a></li>
+        <li><a href="https://www.linkedin.com/in/moraesfg"><img alt="LinkedIn" data-figs="logo_linkedIn.svg"></a></li>
+        <li><a href="https://sbmicro.org.br"><img alt="SBMicro" data-figs="logo_sbmicro.svg"></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======================= Menu ======================= -->
+  <nav class="main-nav" aria-label="Main">
+    <div class="container">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">&#9776; Menu</button>
+      <ul id="nav-menu">
+        <li class="dropdown">
+          <span>Teaching</span>
+          <div class="dropdown-content">
+            <a href="https://fgmoraes.github.io/microel/index.html">Microeletrônica</a>
+            <a href="https://fgmoraes.github.io/FSD_alunos/index.html">FSD</a>
+            <a href="https://fgmoraes.github.io/sichip/index.html">Sist. Int. Chip</a>
+          </div>
+        </li>
+        <li class="dropdown">
+          <span>My citations</span>
+          <div class="dropdown-content">
+            <a href="https://orcid.org/0000-0001-6126-6847">Orcid</a>
+            <a href="https://scholar.google.com/citations?user=XNjum_8AAAAJ">Google Scholar</a>
+            <a href="https://dblp.org/pid/m/FernandoGehmMoraes.html">DBLP</a>
+            <a href="https://dl.acm.org/author_page.cfm?id=81100359054">Acad. ACM</a>
+            <a href="https://www.scopus.com/authid/detail.uri?authorId=7005891217">Scopus</a>
+          </div>
+        </li>
+        <li class="dropdown">
+          <span>PUCRS</span>
+          <div class="dropdown-content">
+            <a href="https://portal.pucrs.br/">PUCRS</a>
+            <a href="https://portal.pucrs.br/ensino/escola-politecnica/">Politécnica</a>
+            <a href="https://portal.pucrs.br/ensino/mestrado-e-doutorado/ciencia-da-computacao/">PPGCC</a>
+            <a href="https://fgmoraes.github.io/99AK.pdf">ECo - Grade 98AK</a>
+            <a href="https://www.pucrs.br/politecnica-prov/wp-content/uploads/sites/166/2017/11/fluxograma.computacao.4450.pdf">ECo - Grade 4450</a>
+            <a href="https://www.pucrs.br/politecnica/curso/engenharia-de-computacao/">ECo - Informações Gerais</a>
+            <a href="https://www.politecnica.pucrs.br/programas/">ECo - Disciplinas</a>
+            <a href="https://www.pucrs.br/grade-corpo-docente/dados-do-curso/?slug=engenharia-de-computacao">ECo - PPC</a>
+            <a href="https://biblioteca.pucrs.br/">Biblioteca</a>
+          </div>
+        </li>
+        <li class="dropdown">
+          <span>Administrative</span>
+          <div class="dropdown-content">
+            <a href="https://moodle.pucrs.br/">MOODLE</a>
+            <a href="https://sarc.pucrs.br/Default/">SARC</a>
+            <a href="https://webapp.pucrs.br/atas">Notas Grad</a>
+            <a href="https://webapp.pucrs.br/ataspos">Notas Pós</a>
+            <a href="https://portalvalorizza.pucrs.br/loginprofessor.aspx">PUC Carreiras</a>
+            <a href="https://webapp.pucrs.br/sipesq/">SIPESQ</a>
+            <a href="https://webapp.pucrs.br/sibic/">IC PUCRS</a>
+            <a href="http://impressora.pucrs.br/SafePrint/Home/Login">Imp. 3213</a>
+          </div>
+        </li>
+        <li class="dropdown">
+          <span>General</span>
+          <div class="dropdown-content">
+            <a href="https://docs.google.com/spreadsheets/d/1nPdgHWzknhz_4Oo4QhBfJJk0Ty92fQj1oMrysL7bfqw/edit?gid=2082081337#gid=2082081337">Infra GAPH</a>
+            <a href="https://groups.google.com/g/gaph">GAPH‑L</a>
+            <a href="https://fgmoraes.github.io/frames/scholar.htm">H PPGCC</a>
+            <a href="https://fgmoraes.github.io/frames/FMfotos.html">Photos</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ======================= About Me ======================= -->
+  <section id="about">
+    <div class="container">
+      <h2>About Me</h2>
+      <div class="grid cols-4">
+
+        <article class="card card--tight">
+          <h3>Academic Background</h3>
+          <ul class="spaced">
+            <li>Ph.D. in Microelectronics, <a href="https://www.lirmm.fr">LIRMM</a>, 1994</li>
+            <li>M.Sc. in Computer Science, <a href="https://www.inf.ufrgs.br">PPGC‑UFRGS</a>, 1990</li>
+            <li>B.S. in Electrical Engineering, <a href="https://www.ufrgs.br/delet/">EE‑UFRGS</a>, 1987</li>
+          </ul>
+        </article>
+
+        <article class="card card--tight">
+          <h3>Research Interests</h3>
+          <ul>
+            <li>RISC-V processors and Instruction Set Extensions (ISEs)</li>
+            <li>Microelectronics: digital ASIC design</li>
+            <li>Manycores and Networks‑on‑Chip (NoCs)</li>
+            <li>Security and reliability in embedded systems</li>
+            <li>Hardware acceleration</li>
+            <li>Rapid prototyping with FPGAs</li>
+            <li>Applications in telecommunications</li>
+          </ul>
+        </article>
+
+        <article class="card card--tight">
+          <h3>Short CV</h3>
+          <p>Fernando Moraes received the B.Sc. degree in electrical engineering and the M.Sc. degree from the Universidade Federal do Rio Grande do Sul (UFRGS), Porto Alegre, Brazil, in 1987 and 1990, respectively, and the Ph.D. degree from the Laboratoire d'Informatique, Robotique et Microélectronique de Montpellier (LIRMM), France, in 1994, with the distinction Très Honorable avec Félicitations du Jury. He has been a Full Professor at PUCRS since 2002, where he coordinated the Computer Engineering Course (2001-2006) and the Computer Science Graduate Program (2008-2010). He has advised 36 M.Sc. and 21 Ph.D. students, and co-advised 4 M.Sc. and 3 Ph.D. students. He served as Invited Professor at the Université de Montpellier in 1998, 1999, 2000, and 2017, and leads cooperation programs with French institutions, including RAISON and FORCINT. He maintains close cooperation with industry, coordinating projects with DATACOM and with EnSilica on the SoC-WiMed wireless medical-monitoring chip. He has authored or co-authored nearly 70 journal articles and nearly 300 conference papers on VLSI design, covering many-cores, networks-on-chip (NoCs), RISC-V hardware acceleration, and machine-learning-driven security; one of these, HERMES: An Infrastructure for Low Area Overhead Packet-Switching Networks on Chip, has over 800 citations. His current research interests include security and reliability in NoC-based many-cores, RISC-V instruction-set extensions for cryptography and machine learning, and hardware Trojan detection using lightweight ML models. Dr. Moraes serves on the program committees of SBCCI, ISVLSI, NOCS, and DATE, and has been an Associate Editor of the IEEE Transactions on Circuits and Systems II: Express Briefs since 2024. He is a member of SBC and SBMICRO, and a Senior Member of IEEE. [December 2026].</p>
+        </article>
+
+        <article class="card card--tight card--figure">
+          <div class="ri-rotator" id="riRotator">
+            <img class="ri-slide is-active" alt="Chip photo" data-figs="chip.jpeg">
+            <img class="ri-slide" alt="Chip photo" data-figs="APCI_2025_PUCRS.jpg">
+            <img class="ri-slide" alt="Chip photo" src="https://fgmoraes.github.io/img/chip_apci_pucrs.jpg">
+            <img class="ri-slide" alt="Word cloud banner" src="https://fgmoraes.github.io/img/wordcloud_2019-2026b.jpg">
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Apresentacoes ======================= -->
+  <section id="research">
+    <div class="container">
+      <h2>Research Presentations: RISC-V, Manycores, Microelectronics, NoCs, Security</h2>
+      <div class="grid cols-4">
+        <article class="card card--tight">
+          <a href="javascript:void(0);" onclick="load_repo('tutorial_sbcci_2026');"><img loading="lazy" alt="RISC-V in Practice From the ISA to a Silicon-Proven Core" src="https://fgmoraes.github.io/img/tutorial_sbcci_2026.jpg"></a>
+        </article>
+        <article class="card card--tight">
+          <a href="javascript:void(0);" onclick="load_repo('GROW_2025-Moraes');"><img loading="lazy" alt="GROW 2025 talk cover" src="https://fgmoraes.github.io/img/talkgrow.jpg"></a>
+        </article>
+        <article class="card card--tight">
+          <a href="javascript:void(0);" onclick="load_repo('soc_wimed_2025');"><img loading="lazy" alt="Wimed Project" src="https://fgmoraes.github.io/img/wimed.jpg"></a>
+        </article>
+        <article class="card card--tight">
+          <a href="javascript:void(0);" onclick="load_repo('many_core_security');"><img loading="lazy" alt="Many‑core security talk cover" src="https://fgmoraes.github.io/img/talksecurity.jpg"></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Repositorios ======================= -->
+  <section id="repos">
+    <div class="container">
+      <h2>Research: GIT Repositories</h2>
+      <div class="grid cols-2">
+        <article class="card card--tight">
+          <a href="https://github.com/gaph-pucrs/RS5"><img loading="lazy" alt="RS5 RISC-V processor" src="https://fgmoraes.github.io/img/rs5.jpg"></a>
+        </article>
+        <article class="card card--tight">
+          <a href="https://github.com/gaph-pucrs/Memphis-V"><img loading="lazy" alt="Memphis-V many-core platform" data-figs="Phivers.png"></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Publicacoes ======================= -->
+  <section id="selected-pubs">
+    <div class="container">
+      <h2>Selected publications</h2>
+      <div class="pubs-bar">
+        <p class="pubs-more">Full list: <a href="https://fgmoraes.github.io/frames/pub_journals.html">journals</a> &middot;
+          <a href="https://fgmoraes.github.io/frames/pub_conferences.html">conferences</a> &middot;
+          <a href="https://scholar.google.com/citations?user=XNjum_8AAAAJ">citations</a> &rarr;</p>
+        <div class="pub-filters" role="group" aria-label="Filter publications">
+          <button type="button" class="on" data-filter="All">All</button>
+          <button type="button" data-filter="RISC-V">RISC-V</button>
+          <button type="button" data-filter="Security">Security</button>
+          <button type="button" data-filter="Survey">Survey</button>
+        </div>
+      </div>
+
+      <div class="pub-list">
+        <div class="pub-row" data-tag="RISC-V">
+          <span class="pub-year">2026</span>
+          <div class="pub-body">
+            <a href="https://doi.org/10.1109/TC.2026.3700461">Design Space Exploration of RISC-V Vector Extension targeting Embedded Processors</a>
+            <div class="pub-venue">IEEE Transactions on Computers, vol. 75, n. 8, pp. 2986-3000</div>
+          </div>
+          <span class="pub-tag">RISC-V</span>
+        </div>
+        <div class="pub-row" data-tag="RISC-V">
+          <span class="pub-year">2026</span>
+          <div class="pub-body">
+            <a href="https://doi.org/10.29292/jics.v21i2.1196">RS5V-SoC: Architecture and ASIC Design of a Vector-Enabled RISC-V SoC</a>
+            <div class="pub-venue">Journal of Integrated Circuits and Systems (JICS), vol. 21, n. 2, pp. 1-14</div>
+          </div>
+          <span class="pub-tag">RISC-V</span>
+        </div>
+        <div class="pub-row" data-tag="RISC-V">
+          <span class="pub-year">2024</span>
+          <div class="pub-body">
+            <a href="https://dx.doi.org/10.1109/ACCESS.2024.3416812">Hardware Acceleration of Crystals-Kyber in Low-Complexity Embedded Systems with RISC-V Instruction Set Extensions</a>
+            <div class="pub-venue">IEEE Access, vol. 12, pp. 94477-94495</div>
+          </div>
+          <span class="pub-tag">RISC-V</span>
+        </div>
+        <div class="pub-row" data-tag="Survey">
+          <span class="pub-year">2024</span>
+          <div class="pub-body">
+            <a href="javascript:void(0);" onclick="load_doc('jics_elisa');">A Complementary Survey of Radiation-Induced Soft Error Research: Facilities, Particles, Devices and Trends</a>
+            <div class="pub-venue">Journal of Integrated Circuits and Systems (JICS), vol. 19, n. 2, pp. 1-18</div>
+          </div>
+          <span class="pub-tag">Survey</span>
+        </div>
+        <div class="pub-row" data-tag="Security">
+          <span class="pub-year">2023</span>
+          <div class="pub-body">
+            <a href="https://ieeexplore.ieee.org/document/10328560">A Comprehensive Framework for Systemic Security Management in NoC-Based Many-Cores</a>
+            <div class="pub-venue">IEEE Access, vol. 11, pp. 131836-131847</div>
+          </div>
+          <span class="pub-tag">Security</span>
+        </div>
+        <div class="pub-row" data-tag="Survey">
+          <span class="pub-year">2023</span>
+          <div class="pub-body">
+            <a href="https://doi.org/10.1561/1000000060">From CNN to DNN Hardware Accelerators: A Survey on Design, Exploration, Simulation, and Frameworks</a>
+            <div class="pub-venue">Foundations and Trends in Electronic Design Automation, vol. 13, n. 4, pp. 270-344</div>
+          </div>
+          <span class="pub-tag">Survey</span>
+        </div>
+        <div class="pub-row" data-tag="Security">
+          <span class="pub-year">2021</span>
+          <div class="pub-body">
+            <a href="https://ieeexplore.ieee.org/document/9612218">Detection and Countermeasures of Security Attacks and Faults on NoC-Based Many-Cores</a>
+            <div class="pub-venue">IEEE Access, vol. 9, pp. 153142-153152</div>
+          </div>
+          <span class="pub-tag">Security</span>
+        </div>
+        <div class="pub-row" data-tag="Security">
+          <span class="pub-year">2021</span>
+          <div class="pub-body">
+            <a href="https://doi.org/10.29292/jics.v16i2.485">A Survey on Security Mechanisms for NoC-based Many-Core SoCs</a>
+            <div class="pub-venue">Journal of Integrated Circuits and Systems (JICS), vol. 16, n. 2, pp. 1-15</div>
+          </div>
+          <span class="pub-tag">Security</span>
+        </div>
+        <div class="pub-row" data-tag="Security">
+          <span class="pub-year">2020</span>
+          <div class="pub-body">
+            <a href="https://ieeexplore.ieee.org/document/9200593">SDN-Based Secure Application Admission and Execution for Many-Cores</a>
+            <div class="pub-venue">IEEE Access, vol. 8, pp. 177296-177306</div>
+          </div>
+          <span class="pub-tag">Security</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Noticias ======================= -->
+  <section id="news">
+    <div class="container">
+      <h2>News</h2>
+      <div class="news-list" role="region" aria-label="Latest news items">
+          <ul>
+            <li>September/26 &mdash; <strong>Pesquisador Homenageado</strong>, CECCI / SBC 2026 &mdash; <a href="https://portal.pucrs.br/noticias/ensino/professor-pucrs-recebe-cecci-service-awards-2026/">Professor da PUCRS recebe CECCI Service Awards 2026, da Sociedade Brasileira de Computação</a> (<a href="https://www.linkedin.com/posts/cecci-service-awards-2026-a-sociedade-brasileira-share-7501610116421513217-NwbS/">LinkedIn</a>)</li>
+            <li>September/26 &mdash; <strong>14<sup>o</sup> Prêmio José Camargo da Costa</strong> &mdash; Concurso de Teses da SBMicro na área Projeto, CAD e Teste de Circuitos Integrados, SBMICRO &mdash; <a href="https://fgmoraes.github.io/frames/adv_thesis.html#angelo">Angelo Elias Dal Zotto</a></li>
+            <li>September/26 &mdash; GAPH group at Chip in Sampa
+              <a data-fotos="chip_in_sampa.jpeg"><img loading="lazy" alt="GAPH group at Chip in Sampa" src="https://fgmoraes.github.io/img/chip_in_sampa.jpg"></a></li>
+            <li>September/25 &mdash; GAPH group at Chip in the Jungle
+              <a data-fotos="jungle.jpeg"><img loading="lazy" alt="GAPH group at Chip in the Jungle" src="https://fgmoraes.github.io/img/jungle.jpg"></a> &mdash; Best Paper Award: <a href="https://fgmoraes.github.io/frames/pub_conferences.html#best-sbcci-2025"><em>Lightweight Machine-Learning-driven Security Threat Detection in NoC-based Manycores</em></a>, Angelo Elias Dal Zotto</li>
+            <li>September/24 &mdash; <strong>12<sup>o</sup> Prêmio José Camargo da Costa</strong> &mdash; Concurso de Dissertações da SBMicro na área Projeto, CAD e Teste de Circuitos Integrados, SBMICRO &mdash; <a href="https://fgmoraes.github.io/frames/adv_master.html#carlos">Carlos Gewehr</a></li>
+            <li>October/23 &mdash; Highlight at the XXIV PUCRS Undergraduate Research Fair: <em>CoolChip &mdash; Gerenciamento Térmico e de Lifetime em Sistemas Manycore</em>, student Vitor Balbinot Zanini.
+              <a data-fotos="vitor.jpeg"><img loading="lazy" alt="Vitor Zanini" src="https://fgmoraes.github.io/img/vitor.jpg"></a></li>
+            <li>May/2021 &mdash; 25 years at PUCRS &mdash; Medalha Irmão Afonso.
+              <a data-figs="diploma.jpg"><img loading="lazy" alt="PUCRS medal" data-figs="medalha_transparente_pequena.png"></a></li>
+            <li>September/19 &mdash; SBCCI'19 Best Paper Finalist: <strong>Fine-grain Temperature Monitoring for Many-Core Systems</strong>.</li>
+          </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Rodape comum a todas as paginas: footer.js -->
+<script>
+/* ---- footer.js (embutido por make_pucrs.py) ---- */
+/* footer.js - rodape comum (contato, endereco, data da ultima atualizacao).
+ *
+ * Uso: uma linha no fim de cada pagina, antes de <\/body>:
+ *     <script src="footer.js"><\/script>        (index.html)
+ *     <script src="../footer.js"><\/script>     (paginas de frames/)
+ *
+ * O script insere o rodape no fim da pagina com o proprio estilo (classes
+ * gm-footer*), sem depender do CSS da pagina. Os caminhos (brasao) sao
+ * resolvidos a partir do endereco deste arquivo, entao funciona em qualquer
+ * pasta. A data e' a da ultima modificacao da propria pagina.
+ *
+ * Para mudar contato ou endereco, edite apenas este arquivo.
+ */
+(function () {
+  "use strict";
+
+  var script = document.currentScript;
+  var base = "https://fgmoraes.github.io/footer.js";
+  var crest = new URL("img/pucrs-brasao-footer.png", base).href;
+
+  var CSS =
+    ".gm-footer{margin-top:1.2rem;background:#0B2545;color:#CBD5E1;" +
+      "font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.7;text-align:left}" +
+    ".gm-footer *{box-sizing:border-box}" +
+    ".gm-footer-inner{width:95%;margin:0 auto;padding:40px 0;display:flex;flex-wrap:wrap;" +
+      "justify-content:space-between;gap:32px}" +
+    ".gm-footer-title{color:#fff;font-weight:600}" +
+    ".gm-footer-address{display:flex;align-items:center;gap:14px}" +
+    ".gm-footer a,.gm-footer a:hover{background:none;color:inherit;text-decoration:none}" +
+    ".gm-footer img{display:block;width:auto;height:72px;max-width:none;border:0}" +
+    ".gm-footer-update{align-self:flex-end;color:#94A3B8}";
+
+  var HTML =
+    '<div class="gm-footer-inner">' +
+      '<div>' +
+        '<div class="gm-footer-title">Contact<\/div>' +
+        'fernando.moraes [at] pucrs.br<br>' +
+        '+55 51 3353 8717' +
+      '<\/div>' +
+      '<div class="gm-footer-address">' +
+        '<a href="https://portal.pucrs.br/" target="_blank" rel="noopener">' +
+          '<img src="' + crest + '" alt="PUCRS" width="50" height="72"><\/a>' +
+        '<div>' +
+          '<div class="gm-footer-title">PUCRS — School of Technology<\/div>' +
+          'Av. Ipiranga 6681, Building 32<br>' +
+          'Porto Alegre, RS, Brazil, 90619-900' +
+        '<\/div>' +
+      '<\/div>' +
+      '<div class="gm-footer-update">Last update: <span class="gm-footer-date"><\/span><\/div>' +
+    '<\/div>';
+
+  function lastUpdate() {
+    var d = new Date(document.lastModified);
+    return isNaN(d) ? "" :
+      d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  }
+
+  function insert() {
+    var style = document.createElement("style");
+    style.textContent = CSS;
+    document.head.appendChild(style);
+
+    var footer = document.createElement("footer");
+    footer.className = "gm-footer";
+    footer.innerHTML = HTML;
+    footer.querySelector(".gm-footer-date").textContent = lastUpdate();
+    document.body.appendChild(footer);
+  }
+
+  if (document.body) insert();
+  else document.addEventListener("DOMContentLoaded", insert);
+})();
+
+</script>
+
+</body>
+</html>
