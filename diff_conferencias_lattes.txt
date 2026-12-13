@@ -1,0 +1,93 @@
+COMPARAÇÃO: frames/pub_conferences.html  x  Lattes (Trabalhos completos publicados em anais de congressos)
+Gerado em 2026-12-13 — Lattes: http://lattes.cnpq.br/2509301929350826
+
+Totais
+  Site (pub_conferences.html) ........ 295 artigos
+  Lattes (trabalhos completos anais) . 297 artigos
+  Em ambos, mesmo título e ano ....... 268
+  Em ambos, título com pequena diferença ... 5
+  Só no Lattes ....................... 24
+  Só no site ......................... 22
+  Diferenças de ano (mesmo título) ... nenhuma
+
+Critério: título normalizado (sem acentos/pontuação/maiúsculas, primeiros 45 caracteres) + ano.
+O nome do evento NÃO foi comparado (as abreviações diferem muito entre as duas fontes).
+
+==========================================================================================
+1) MESMO ARTIGO, TÍTULO DIFERENTE  (site  /  Lattes)
+==========================================================================================
+2025  site:   µ-HAWK: A Hardware-in-the-Loop Framework for Sensor-Rich Embedded Systems Testing
+      Lattes: U-HAWK: A Hardware-in-the-Loop Framework for Sensor-Rich Embedded Systems Testing
+2016  site:   Mapping of Real-Time Applications in a Packet Switching NoC-Based MPSoC
+      Lattes: Mapping of real-time applications on a packet switching NoC-based MPSoC   ("in" x "on")
+2015  site:   SDDS-NCL Design: Analysis of Supply Voltage Scaling
+      Lattes: título truncado/separado em "SDDS-NCL Design." (resto do título fora do campo título)
+2014  site:   Runtime QoS Support for MPSOC: A Processor Centric Approach
+      Lattes: título truncado/separado em "Runtime QoS Support for MPSoC." (resto fora do campo título)
+2003  site:   Direct Torque Control with Stator Ripple Frequency Imposed by Dithering
+      Lattes: Torque Control with Stator Ripple Frequency Imposed by Dithering   (falta "Direct")
+
+==========================================================================================
+2) SÓ NO LATTES  (24) — ano | título | evento
+==========================================================================================
+2001 | Ambiente de Desenvolvimento de Processador Embarcado para Aplicações de Codesign | SCR
+2001 | Métodos para Desenvolvimento e Distribuição de IP Cores | SCR
+2001 | Reconfiguração Parcial e Remota de Dispositivos FPGA da Família Virtex | SCR
+1995 | A Comparison Between Random Logic Layout Design Methodologies | SBMICRO
+1995 | Library Free Implementation of CMOS Digital Asics | SICD
+1995 | Performance Prediction For Automatic Layout Synthesis | SBMICRO
+1995 | Towards Optimal Use of CMOS Complex Gates in Automatic Layout Synthesis | SBMICRO
+1994 | An Efficient Layout Synthesis Approach For CMOS Random Logic Circuits | SBMICRO
+1994 | Influence of Logic Block Layout Architecture on FPGA Performance | FPL
+1994 | Power Efficient Layout Methodology | IV Int. Design Automation ...
+1993 | A Transparent Macrocell Layout Methodology | PATMOS
+1993 | Flexible Macrocell Layout Generator | 4th ACM/SIGDA Physical Design Workshop
+1993 | Tool Box For Performance Driven Macrocell Layout Generator | EUROCHIP
+1991 | TENTOS - Gerenciador de Software Para Microeletrônica | SBCCI
+1990 | Avaliação da Ferramenta TRAGO | SBCCI
+1990 | Esqueleto - Editor de Esquemas Eletricos | SBMICRO
+1990 | Esqueleto - Editor de Esquemas Elétricos | CLEI
+1990 | Extralo - Extrator Lógico | SBCCI
+1990 | Ferramenta para Sintese Automatica de Módulos em Logica Aleatória | SBMICRO
+1990 | Teste, Depuracao e Resultados de um Circuito Codec para Modens | SBMICRO
+1989 | Modem - Desenvolvimento de um ASIC para Modens Banda Base | SBMICRO
+1989 | Sintese Automatica de Celulas Utilizando Estrategia Gate Matrix | SBMICRO
+1989 | Sintese Automatica de Memorias Ram Utilizando Layout Simbolico | SBCCI
+1988 | A Biblioteca de Standard-Cells do Projeto Tranca | SBMICRO
+
+Obs.: o site termina em 1996; 21 dos 24 são de 1988-1995. Os outros 3 são do SCR 2001.
+
+==========================================================================================
+3) SÓ NO SITE  (22) — ano | título | evento | onde está no Lattes
+==========================================================================================
+2011 | Evaluating Energy Consumption of Homogeneous MPSoCs using Spare Tiles | DATE | Lattes: resumo expandido
+2010 | Flow Oriented Routing for NoC | SOCC | Lattes: resumo expandido
+2010 | Graphical Interface for Debugging RTL Networks-on-Chip | BEC | NÃO ENCONTRADO no Lattes
+2009 | Increasing NoC Power Estimation Accuracy through a Rate-Based Model | NOCS | Lattes: resumo
+2009 | HeMPS Station: an environment to evaluate distributed applications in NoC-based MPSoCs | SIM | Lattes: resumo expandido
+2008 | NoC Power Estimation at the RTL Abstraction Level | ISVLSI | Lattes: resumo expandido
+2008 | Applying UML Interactions and Actor-oriented Simulation to the Design Space Exploration of NoC Interconnects | ISVLSI | Lattes: resumo expandido
+2007 | Congestion-Aware Task Mapping in NoC-based MPSoCs with Dynamic Workload | ISVLSI | Lattes: resumo
+2007 | MOTIM - A Scalable Architecture for Ethernet Switches | ISVLSI | Lattes: resumo
+2007 | Architectural Issues in Homogeneous NoC-Based MPSoC | RSP | Lattes: resumo expandido
+2007 | Communication Models in Networks-on-Chip | RSP | Lattes: resumo expandido
+2006 | Evaluating the Impact of Data Encoding Techniques on the Power Consumption in Networks-on-Chip | ISVLSI | Lattes: resumo expandido
+2005 | Test Time Reduction Reusing Multiple Processors in a Network-on-Chip Based Architecture | DATE | Lattes: resumo expandido
+2005 | Canais Virtuais em Redes Intra-Chip - Implementacao na rede HERMES | IBERCHIP | Lattes: resumo expandido
+2004 | FiPRe: An Implementation Model to Enable Self-Reconfigurable Applications | FPL | Lattes: resumo expandido
+2003 | Development of a Tool-Set for Remote and Partial Reconfiguration of FPGAs | DATE | Lattes: resumo expandido
+2003 | Design of a fingerprint system using a hardware/software environment | FPGA | Lattes: resumo
+2002 | Tool-Set for Remote and Partial Reconfiguration | (sem evento no site) | Lattes: resumo expandido e resumo
+2001 | System Prototyping dedicated to Neural Network Real-Time Image Processing | SCI | Lattes: resumo
+2000 | Accelerating Sorting Through the Use of Reconfigurable Hardware | (sem evento no site) | Lattes: capítulo de livro
+1999 | A Virtual CMOS Library Approach for Fast Layout Synthesis | IFIP-VLSI-SOC | Lattes: capítulo de livro e resumo
+1997 | An Efficient Layout Style For Three-Metal CMOS Macro-Cells | IFIP-VLSI-SOC | Lattes: capítulo de livro e resumo
+
+==========================================================================================
+4) VERIFICAÇÃO PELO DOI (título registrado no Crossref) — item 1
+==========================================================================================
+10.1109/ICECS66544.2025.11270642  -> "U-HAWK: ..."  (Lattes igual ao DOI; "U" provavelmente é o µ convertido pelo IEEE Xplore)
+10.1109/ICECS.2016.7841283        -> "Mapping of real-time applications on a packet switching NoC-based MPSoC"  (Lattes certo: "on"; site usa "in")
+10.1145/2800986.2800999           -> título "SDDS-NCL Design" + subtítulo "Analysis of Supply Voltage Scaling"  (site certo; Lattes perdeu o subtítulo)
+10.1145/2660540.2661011           -> título "Runtime QoS Support for MPSoC" + subtítulo "a Processor Centric Approach"  (site certo; Lattes perdeu o subtítulo)
+Direct Torque Control ... (COBEP 2003) -> sem DOI no site e não encontrado no Crossref; não dá para decidir pelo DOI
