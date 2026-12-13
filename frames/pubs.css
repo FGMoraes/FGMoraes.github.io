@@ -3,17 +3,13 @@
 :root{
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", Inter, Ubuntu, Cantarell, sans-serif;
   --capa-w: 120px;          /* largura das capas: alterar aqui muda todas as entradas */
-  /* Altura da barra de topo. Medido no menu_top.html com o titulo mais longo
-     ("Monografias dos alunos orientado pelo Moraes"): 63px acima de 900px,
-     86px entre 700 e 860px (os selects quebram em duas linhas) e 93px abaixo
-     de 700px (titulo em duas linhas a 320px). Os valores abaixo tem folga. */
-  --menu-h: 96px;
+  /* Altura da barra de topo (../menu.js): o script grava aqui a altura real. */
+  --menu-h: 0px;
 }
 body{font-family: var(--font-sans); line-height:1.5; -webkit-font-smoothing:antialiased; text-rendering: optimizeLegibility;}
 
-/* A barra de topo e' fixa: o padding reserva o espaco dela no fluxo da pagina. */
+/* A barra de topo (../menu.js) e' sticky: ocupa o proprio espaco no fluxo. */
 html, body { margin: 0; }
-body { padding-top: var(--menu-h); }
 
 /* (bloco h1 removido: nenhuma pagina que usa este css tem <h1>) */
 
@@ -97,30 +93,15 @@ b { font-weight: bold;
     color: black;
 }
 
-.top-menu-bar {
-  position: fixed; height: var(--menu-h); left: 0; right: 0; top: 0; z-index: 20;
-  background: #ffffff;            /* cor que o Safari 26 amostra */
-  box-shadow: 0 1px 4px rgba(0,0,0,.25);
-}
-
-.top-menu-bar .menu-top-object {  /* o azul visível passa para cá */
-  display: block;
-  width: 100%;
-  height: var(--menu-h);
-  border: 0;
-  background: #003366;
-}
-
 /* corpo das paginas: fluxo normal, abaixo da barra fixa (era position:absolute) */
 .page-body { padding: 10px 8px 32px; }
 
-/* ancoras (#pr1..#pr6, #a2026, ...) nao ficam escondidas sob o menu fixo */
+/* ancoras (#pr1..#pr6, #a2026, ...) nao ficam escondidas sob a barra de topo */
 [id]     { scroll-margin-top: calc(var(--menu-h) + 20px); }
 :target  { background: #fff6d9; }
 
 @media (max-width: 700px) {
-  :root { --menu-h: 104px;        /* o menu de topo passa a ocupar duas linhas */
-          --capa-w: 72px; }       /* capas menores: sobra largura para o texto */
+  :root { --capa-w: 72px; }       /* capas menores: sobra largura para o texto */
   h2 { font-size: 12pt; }
   td, ol, li, a { font-size: 9.5pt; }
   td { padding: 6px; }
@@ -130,8 +111,7 @@ b { font-weight: bold;
 }
 
 @media print {
-  .top-menu-bar, #filterBar, #btnReport { display: none !important; }
-  body { padding-top: 0; }
+  .gm-head, #filterBar, #btnReport { display: none !important; }
   a { color: #000; text-decoration: none; }
 }
 
