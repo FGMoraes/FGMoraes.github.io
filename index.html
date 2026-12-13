@@ -384,26 +384,7 @@ ul.spaced li + li{ margin-top:var(--space-4); }
 }
 
 /* =========================================================================
-   10. RODAPE (contato + data)
-   ========================================================================= */
-.site-footer{
-  margin-top:var(--space-5);
-  background:var(--navy);
-  color:#CBD5E1;
-  font-family:var(--font-ui);
-  font-size:14px; line-height:1.7;
-}
-.footer-content{
-  display:flex; flex-wrap:wrap; justify-content:space-between; gap:32px;
-  padding-block:40px;
-}
-.footer-title{ color:#fff; font-weight:600; }
-.footer-address{ display:flex; align-items:center; gap:14px; }
-.footer-crest{ width:auto; height:72px; }
-.last-update{ align-self:flex-end; color:#94A3B8; }
-
-/* =========================================================================
-   11. TELAS MENORES
+   10. TELAS MENORES
    ========================================================================= */
 /* <= 64rem: tablets */
 @media (max-width:64rem){
@@ -486,13 +467,6 @@ document.addEventListener("DOMContentLoaded", function () {
       pubRows.forEach(function (r) { r.hidden = !(f === "All" || r.dataset.tag === f); });
     });
   });
-
-  /* --- Rodape: data da ultima modificacao, em ingles ---------------------- */
-  var lastMod = new Date(document.lastModified);
-  if (!isNaN(lastMod)) {
-    document.getElementById("last-update-date").textContent =
-      lastMod.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-  }
 
   /* --- Menu: dropdowns e botao hamburguer -------------------------------- */
   var nav       = document.querySelector(".main-nav");
@@ -870,25 +844,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </main>
 
-<!-- ======================= Rodape ======================= -->
-<footer class="site-footer">
-  <div class="container footer-content">
-    <div class="footer-col">
-      <div class="footer-title">Contact</div>
-      fernando.moraes [at] pucrs.br<br>
-      +55 51 3353 8717
-    </div>
-    <div class="footer-col footer-address">
-      <a href="https://portal.pucrs.br/"><img class="footer-crest" src="img/pucrs-brasao-footer.png" alt="PUCRS" width="50" height="72"></a>
-      <div>
-        <div class="footer-title">PUCRS — School of Technology</div>
-        Av. Ipiranga 6681, Building 32<br>
-        Porto Alegre, RS, Brazil, 90619-900
-      </div>
-    </div>
-    <div class="footer-col last-update">Last update: <span id="last-update-date">December 13, 2026</span></div>
-  </div>
-</footer>
+<!-- Rodape comum a todas as paginas: footer.js -->
+<script src="footer.js"></script>
 
 </body>
 </html>
