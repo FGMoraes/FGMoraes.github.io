@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engenharia de Computação &ndash; Fernando Gehm Moraes</title>
+<link href="pubs.css" rel="stylesheet" type="text/css">
+
+<!-- Localizacao dos arquivos (repositorio, figuras, fotos): ver ../nsesd.js -->
+<script src="../nsesd.js"></script>
+
+<style>
+  .eco-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 20px; }
+  .eco-links a {
+    display: inline-block; padding: 8px 16px; border-radius: 4px;
+    background: #003366; color: #fff; text-decoration: none; font-weight: 600;
+  }
+  .eco-links a:hover, .eco-links a:focus-visible { background: #0055a5; }
+
+  .eco-grades {
+    display: grid; gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .eco-grades figure { margin: 0; text-align: center; }
+  .eco-grades img {
+    width: 100%; height: auto; border: 1px solid #ccc; border-radius: 3px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.15); transition: box-shadow .15s;
+  }
+  .eco-grades a:hover img, .eco-grades a:focus-visible img { box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+  .eco-grades figcaption { margin-top: 6px; font-weight: 600; }
+</style>
+</head>
+
+<body>
+
+<!-- Barra de topo comum (menu + titulo): ../menu.js -->
+<script src="../menu.js" data-title="Engenharia de Computação"></script>
+
+<div class="page-body">
+
+<h2>Engenharia de Computação &ndash; PUCRS</h2>
+
+<nav class="eco-links" aria-label="Curso">
+  <a href="https://www.pucrs.br/politecnica/curso/engenharia-de-computacao/">Informações Gerais</a>
+  <a href="https://www.politecnica.pucrs.br/programas/">Disciplinas</a>
+  <a href="https://www.pucrs.br/grade-corpo-docente/dados-do-curso/?slug=engenharia-de-computacao">PPC</a>
+</nav>
+
+<h2>Currículos</h2>
+
+<!-- Miniaturas em ../img/curriculo_*.jpg (geradas com pdftoppm a partir dos PDFs) -->
+<div class="eco-grades">
+  <figure>
+    <a href="../4450.pdf">
+      <img src="../img/curriculo_4450.jpg" alt="Grade curricular 4450" loading="lazy"></a>
+    <figcaption>Currículo 4450</figcaption>
+  </figure>
+  <figure>
+    <a href="../99AK.pdf">
+      <img src="../img/curriculo_98AK.jpg" alt="Grade curricular 98AK" loading="lazy"></a>
+    <figcaption>Currículo 98AK</figcaption>
+  </figure>
+  <figure>
+    <a href="../98AQ.pdf">
+      <img src="../img/curriculo_98AQ.jpg" alt="Grade curricular 98AQ" loading="lazy"></a>
+    <figcaption>Currículo 98AQ</figcaption>
+  </figure>
+</div>
+
+</div>
+
+<!-- Rodape comum (contato, endereco, data): ../footer.js -->
+<script src="../footer.js"></script>
+</body>
+</html>

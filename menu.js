@@ -17,6 +17,12 @@
   "use strict";
 
   var MENU = [
+    ["Teaching", [
+      ["Microeletrônica",  "microel/index.html"],
+      ["FSD",              "FSD_alunos/index.html"],
+      ["Sist. Int. Chip",  "sichip/index.html"],
+      ["Eng. Computação",  "frames/engcomp.html"]
+    ]],
     ["Publications", [
       ["Journals",         "frames/pub_journals.html"],
       ["Conferences",      "frames/pub_conferences.html"],

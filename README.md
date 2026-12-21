@@ -14,7 +14,7 @@ sem etapa de build. Os scripts Python servem só para regenerar partes da págin
 | `footer.js` | Rodapé comum (contato, endereço, data da última atualização). |
 | `estilo_disciplina.css` | Estilo das páginas de disciplinas. |
 | `img/` | Imagens usadas no `index.html` (fotos, banners, word cloud). |
-| `frames/` | Listas de produção: `pub_journals.html`, `pub_conferences.html`, `pub_reports.html`, `pub_monografias.html`, orientações (`adv_thesis.html`, `adv_master.html`, `adv_tcc.html`), `scholar.htm` (H PPGCC) e `FMfotos.html`. Estilo comum em `pubs.css`. |
+| `frames/` | Listas de produção: `pub_journals.html`, `pub_conferences.html`, `pub_reports.html`, `pub_monografias.html`, orientações (`adv_thesis.html`, `adv_master.html`, `adv_tcc.html`), `scholar.htm` (H PPGCC), `FMfotos.html` e `engcomp.html` (Eng. de Computação: links do curso e miniaturas das grades 4450, 98AK e 98AQ, em `img/curriculo_*.jpg`). Estilo comum em `pubs.css`. |
 | `frames/citations.js` + `citations.json` | Mostram o número de citações em cada artigo de `pub_journals.html`. |
 | `frames/pub_conferences_new.js` | Filtros (assunto, ano, conferência) e relatório de `pub_conferences.html`. |
 | `pucrs/index.html` | Cópia autocontida do `index.html` para o servidor da PUCRS. **Gerada** por `make_pucrs.py`: não editar à mão. |
