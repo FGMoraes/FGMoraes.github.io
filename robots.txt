@@ -1,0 +1,7 @@
+# robots.txt - fgmoraes.github.io
+# pucrs/ e' uma copia do index.html para o servidor da PUCRS (gerada por make_pucrs.py):
+# fica fora da indexacao para nao duplicar a pagina principal.
+User-agent: *
+Disallow: /pucrs/
+
+Sitemap: https://fgmoraes.github.io/sitemap.xml

@@ -18,6 +18,7 @@ sem etapa de build. Os scripts Python servem só para regenerar partes da págin
 | `frames/citations.js` + `citations.json` | Mostram o número de citações em cada artigo de `pub_journals.html`. |
 | `frames/pub_conferences_new.js` | Filtros (assunto, ano, conferência) e relatório de `pub_conferences.html`. |
 | `pucrs/index.html` | Cópia autocontida do `index.html` para o servidor da PUCRS. **Gerada** por `make_pucrs.py`: não editar à mão. |
+| `sitemap.xml` + `robots.txt` | Lista das páginas para buscadores (incluir uma linha a cada página nova); `robots.txt` deixa `pucrs/` fora da indexação. |
 | `microel/` | Disciplina de Microeletrônica (slides, labs, listas). |
 | `FSD_alunos/` | Disciplina Fundamentos de Sistemas Digitais (material para alunos, Logisim). |
 | `sichip/` | Curso Sistemas Multiprocessados em Chip (barramento, NoC, MPSoC, OVP). |
