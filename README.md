@@ -10,9 +10,9 @@ sem etapa de build. Os scripts Python servem só para regenerar partes da págin
 |---|---|
 | `index.html` | Página principal (perfil, números em destaque, destaques, links). |
 | `nsesd.js` | Ponto **único** de configuração dos caminhos: PDFs, fotos e figuras ficam no servidor nsesd e são carregados por `load_paper()`, `load_tese()`, `load_photo()`, atributos `data-*` etc. |
-| `menu.js` | Barra de topo comum às páginas de `frames/` (itens na lista `MENU`). |
+| `menu.js` | Barra de topo comum às páginas de `frames/` e das disciplinas (itens na lista `MENU`; ao mudar, ajustar também o menu do `index.html`). Insere também o ícone do site. |
 | `footer.js` | Rodapé comum (contato, endereço, data da última atualização). |
-| `estilo_disciplina.css` | Estilo das páginas de disciplinas. |
+| `estilo_disciplina.css` | Estilo comum das páginas de disciplinas (`microel/`, `FSD_alunos/`, `sichip/`), que também usam `menu.js` e `footer.js`. |
 | `img/` | Imagens usadas no `index.html` (fotos, banners, word cloud). |
 | `frames/` | Listas de produção: `pub_journals.html`, `pub_conferences.html`, `pub_reports.html`, `pub_monografias.html`, orientações (`adv_thesis.html`, `adv_master.html`, `adv_tcc.html`), `scholar.htm` (H PPGCC), `FMfotos.html` e `engcomp.html` (Eng. de Computação: links do curso e miniaturas das grades 4450, 98AK e 98AQ, em `img/curriculo_*.jpg`). Estilo comum em `pubs.css`. |
 | `frames/citations.js` + `citations.json` | Mostram o número de citações em cada artigo de `pub_journals.html`. |

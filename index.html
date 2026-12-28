@@ -556,7 +556,8 @@ document.addEventListener("DOMContentLoaded", function () {
     </div>
   </section>
 
-  <!-- ======================= Menu ======================= -->
+  <!-- ======================= Menu =======================
+       Ao mudar um item, mudar tambem a lista MENU do menu.js. -->
   <nav class="main-nav" aria-label="Main">
     <div class="container">
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">&#9776; Menu</button>
@@ -570,12 +571,21 @@ document.addEventListener("DOMContentLoaded", function () {
           </div>
         </li>
         <li class="dropdown">
+          <span>Research</span>
+          <div class="dropdown-content">
+            <a href="http://dgp.cnpq.br/dgp/espelhogrupo/763059">GAPH group</a>
+            <a href="https://github.com/gaph-pucrs/RS5">RS5 processor</a>
+            <a href="https://github.com/gaph-pucrs/Memphis-V">Memphis-V</a>
+            <a href="hemps/memphis.html">Memphis</a>
+          </div>
+        </li>
+        <li class="dropdown">
           <span>My citations</span>
           <div class="dropdown-content">
-            <a href="https://orcid.org/0000-0001-6126-6847">Orcid</a>
+            <a href="https://orcid.org/0000-0001-6126-6847">ORCID</a>
             <a href="https://scholar.google.com/citations?user=XNjum_8AAAAJ">Google Scholar</a>
             <a href="https://dblp.org/pid/m/FernandoGehmMoraes.html">DBLP</a>
-            <a href="https://dl.acm.org/author_page.cfm?id=81100359054">Acad. ACM</a>
+            <a href="https://dl.acm.org/profile/81100359054">ACM Digital Library</a>
             <a href="https://www.scopus.com/authid/detail.uri?authorId=7005891217">Scopus</a>
           </div>
         </li>

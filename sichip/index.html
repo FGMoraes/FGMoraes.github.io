@@ -3,23 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sistemas Multiprocessados em Chip – Comunicação e Computação</title>
+  <title>Sistemas Multiprocessados em Chip – Comunicação e Computação – Fernando Gehm Moraes</title>
+  <meta name="description" content="Sistemas Multiprocessados em Chip (PUCRS): barramentos, redes intra-chip (NoC), MPSoCs e OVP.">
   <link rel="icon" type="image/jpg" href="https://nsesd.pucrs.br/moraes/figs/fer_icon.jpg">
   <link href="../estilo_disciplina.css" rel="stylesheet" type="text/css">
   <!-- Localizacao dos arquivos (repositorio, figuras, fotos): ver ../nsesd.js -->
   <script src="../nsesd.js"></script>
 </head>
 <body>
+  <!-- Barra de topo comum (menu + titulo): ../menu.js -->
+  <script src="../menu.js" data-title="Sistemas Multiprocessados em Chip – Comunicação e Computação"></script>
+
   <main class="page">
-    <header class="hero">
-      <a class="home-link" href="../index.html" target="_top">
-        <img data-figs="home.png" alt="Página inicial">
-        Página inicial
-      </a>
-      <h1>Sistemas Multiprocessados em Chip – Comunicação e Computação</h1>
-      <p>Disciplina 198BR-02 · 2 créditos · Horário: 2AB, 8h00–09h30 · 2023/1</p>
+    <div class="intro">
+      <p>Disciplina 198BR-02 · 2 créditos · Horário: 2AB, 8h00–09h30</p>
       <p>Professor: Fernando Gehm Moraes</p>
-    </header>
+    </div>
 
     <nav class="quick-nav" aria-label="Navegação rápida">
       <a href="#material">Material de apoio</a>
@@ -32,14 +31,10 @@
     <section id="principal" class="content-grid">
       <article class="section-card wide">
         <div class="section-header">
-          <span class="icon">📘</span>
-          <div>
-            <h2>Objetivos</h2>
-            <p>Sistemas embarcados, comunicação intra-chip, barramentos, redes intra-chip e multiprocessamento.</p>
-          </div>
+          <h2>Objetivos</h2>
+          <p>Sistemas embarcados, comunicação intra-chip, barramentos, redes intra-chip e multiprocessamento.</p>
         </div>
-        <ul class="link-list">
-        <ol>
+        <ol class="text-list">
             <li> Compreender os mecanismos de comunicação utilizados em circuitos integrados. </li>
             <li> Compreender a comunicação por barramentos, e dominar conceitos relacionados a barramentos padronizados. </li>
             <li> Dominar o conceito de redes intra-chip (NoC), através do estudo de suas características arquiteturais e realização de estudo-de-caso de NoC modelada no nível RTL. </li>
@@ -47,18 +42,14 @@
             <li> Compreender as limitações relacionadas à dissipação de potências nos atuais many-cores (dark silicon) </li>
             <li> Estudar os problemas relacionados à segurança em many-cores, e avaliar contramedidas implementadas no nível de hardware. </li>
         </ol>
-        </ul>
       </article>
     </section>
 
-    <section id="material" class="content-grid" style="margin-top:22px;">
+    <section id="material" class="content-grid">
       <article class="section-card">
         <div class="section-header">
-          <span class="icon">🧩</span>
-          <div>
-            <h2>Barramentos</h2>
-            <p>Conceitos, protocolos padronizados, barramentos dedicados e potência em fios.</p>
-          </div>
+          <h2>Barramentos</h2>
+          <p>Conceitos, protocolos padronizados, barramentos dedicados e potência em fios.</p>
         </div>
         <ul class="link-list">
           <li><a href="1bus/commbook_chap1and2.pdf"><span><span class="tag">Aula 1</span>Slides – Introdução a Barramentos</span></a></li>
@@ -75,11 +66,8 @@
 
       <article class="section-card">
         <div class="section-header">
-          <span class="icon">🌐</span>
-          <div>
-            <h2>NoCs</h2>
-            <p>Conceitos, topologias, algoritmos de roteamento, Hermes e artigos de referência.</p>
-          </div>
+          <h2>NoCs</h2>
+          <p>Conceitos, topologias, algoritmos de roteamento, Hermes e artigos de referência.</p>
         </div>
         <ul class="link-list">
           <li><a href="2noc/intro_NoC_2026.pdf"><span><span class="tag">Aula 4</span>Introdução a NoCs</span></a></li>
@@ -98,11 +86,8 @@
 
       <article class="section-card">
         <div class="section-header">
-          <span class="icon">📚</span>
-          <div>
-            <h2>Revisões e origem de NoC</h2>
-            <p>Leituras históricas e surveys sobre redes intra-chip.</p>
-          </div>
+          <h2>Revisões e origem de NoC</h2>
+          <p>Leituras históricas e surveys sobre redes intra-chip.</p>
         </div>
         <ul class="link-list">
           <li><a href="2noc/2016_Evolution_of_Publications_NoCs.pdf"><span><span class="tag">Survey</span>Evolution of Publications in NoC Research</span></a></li>
@@ -119,11 +104,8 @@
 
       <article class="section-card">
         <div class="section-header">
-          <span class="icon">🖥️</span>
-          <div>
-            <h2>MPSoCs</h2>
-            <p>Many-cores, dark silicon, aceleradores de hardware, MEMPHIS e OVP.</p>
-          </div>
+          <h2>MPSoCs</h2>
+          <p>Many-cores, dark silicon, aceleradores de hardware, MEMPHIS e OVP.</p>
         </div>
         <ul class="link-list">
           <li><a href="3mpsoc/introducao_mpsocs_moraes.pdf"><span><span class="tag">Intro</span>Introdução à MPSoC</span></a></li>
@@ -139,11 +121,8 @@
 
       <article class="section-card wide">
         <div class="section-header">
-          <span class="icon">⚙️</span>
-          <div>
-            <h2>OVP – Open Virtual Platforms</h2>
-            <p>Materiais de apoio e trabalhos práticos com plataformas virtuais.</p>
-          </div>
+          <h2>OVP – Open Virtual Platforms</h2>
+          <p>Materiais de apoio e trabalhos práticos com plataformas virtuais.</p>
         </div>
         <ul class="link-list two-columns">
           <li><a href="4ovp/OVP_2023.pdf"><span><span class="tag">Aula</span>Introdução à OVP</span></a></li>
@@ -159,20 +138,17 @@
       </article>
     </section>
 
-    <section id="cronograma" class="content-grid" style="margin-top:22px;">
+    <section id="cronograma" class="content-grid">
       <article class="section-card wide">
         <div class="section-header">
-          <span class="icon">📅</span>
-          <div>
-            <h2>Cronograma das aulas</h2>
-            <p>Organização resumida das aulas, leituras e atividades práticas.</p>
-          </div>
+          <h2>Cronograma das aulas</h2>
+          <p>Organização resumida das aulas, leituras e atividades práticas.</p>
         </div>
         <ul class="link-list two-columns">
           <li><a href="1bus/cap5_power.pdf"><span><span class="tag">06/03</span>Aula 1 – Introdução à comunicação intra-chip e barramentos</span></a></li>
           <li><a href="1bus/aula03_questoes.pdf"><span><span class="tag">13/03</span>Aula 2 – AMBA e modelos de potência em barramentos</span></a></li>
           <li><a href="1bus/aula03_cap8_bus_dedicados.pdf"><span><span class="tag">20/03</span>Aula 3 – Arquiteturas de barramento dedicadas</span></a></li>
-          <li><a href="2noc/intro_NoC.pdf"><span><span class="tag">27/03</span>Aula 4 – Conceitos de NoCs, roteamento e controle de fluxo</span></a></li>
+          <li><a href="2noc/intro_NoC_2026.pdf"><span><span class="tag">27/03</span>Aula 4 – Conceitos de NoCs, roteamento e controle de fluxo</span></a></li>
           <li><a href="2noc/odd-even.pdf"><span><span class="tag">03/04</span>Aula 5 – Roteamento Odd-Even e artigos recentes</span></a></li>
           <li><a href="2noc/hermes.pdf"><span><span class="tag">10/04</span>Aula 6 – Rede HERMES e especificação do trabalho com NoC</span></a></li>
           <li><a href="#cronograma"><span><span class="tag">17/04</span>Aula 7 – Desenvolvimento do trabalho com NoC</span></a></li>
@@ -190,17 +166,13 @@
       </article>
     </section>
 
-    <section id="bibliografia" class="content-grid" style="margin-top:22px;">
+    <section id="bibliografia" class="content-grid">
       <article class="section-card wide">
         <div class="section-header">
-          <span class="icon">📖</span>
-          <div>
-            <h2>Bibliografia</h2>
-            <p>Referências principais para comunicação intra-chip, NoCs, MPSoCs e interconnection networks.</p>
-          </div>
+          <h2>Bibliografia</h2>
+          <p>Referências principais para comunicação intra-chip, NoCs, MPSoCs e interconnection networks.</p>
         </div>
-        <ul class="link-list">
-        <ol>
+        <ol class="text-list">
             <li> Pasricha, S.; Dutt, N. "ON-CHIP COMMUNICATION ARCHITECTURES: SYSTEM ON CHIP INTERCONNECT". Morgan Kaufmann. 2008. 522p. </li>
             <li> Duato, J.; Yalamanchili, S.; Ni, L. "INTERCONNECTION NETWORKS". Morgan Kaufmann. 2003. 600p </li>
             <li> Jerraya, A.; Wolf, W. "MULTIPROCESSOR SYSTEMS-ON-CHIPS", Morgan Kaufmann, 2005, 581p. </li>
@@ -211,17 +183,14 @@
       </article>
     </section>
 
-    <section id="avaliacao" class="content-grid" style="margin-top:22px;">
+    <section id="avaliacao" class="content-grid">
       <article class="section-card wide">
         <div class="section-header">
-          <span class="icon">✅</span>
-          <div>
-            <h2>Avaliação</h2>
-            <p>Distribuição dos pesos das atividades da disciplina.</p>
-          </div>
+          <h2>Avaliação</h2>
+          <p>Distribuição dos pesos das atividades da disciplina.</p>
         </div>
-        <table>
-            <tr style="background-color:yellow;">
+        <table class="grade-table">
+            <tr>
                 <th> 25% </th>
                 <th> 30% </th>
                 <th> 30% </th>
@@ -236,10 +205,9 @@
         </table>
       </article>
     </section>
-
-
-
-    <p class="footer-note">Sistemas Multiprocessados em Chip – Comunicação e Computação · 2023/1</p>
   </main>
+
+  <!-- Rodape comum (contato, endereco, data): ../footer.js -->
+  <script src="../footer.js"></script>
 </body>
 </html>

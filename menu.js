@@ -10,7 +10,9 @@
  * fica em --menu-h (usada pelo pubs.css nas ancoras e pela barra de filtros
  * do pub_conferences.html).
  *
- * Para mudar os itens do menu, edite apenas a lista MENU abaixo.
+ * Para mudar os itens do menu, edite a lista MENU abaixo e o menu do index.html,
+ * que tem marcacao propria. O script tambem insere o icone do site (favicon)
+ * nas paginas que nao o definem.
  * Caminhos relativos sao relativos a raiz do site (onde esta este arquivo).
  */
 (function () {
@@ -46,6 +48,23 @@
       ["DBLP",           "https://dblp.org/pid/m/FernandoGehmMoraes.html"],
       ["ACM Digital Library", "https://dl.acm.org/profile/81100359054"],
       ["Scopus",         "https://www.scopus.com/authid/detail.uri?authorId=7005891217"]
+    ]],
+    ["Administrative", [
+      ["MOODLE", "https://moodle.pucrs.br/"],
+      ["SARC", "https://sarc.pucrs.br/Default/"],
+      ["Notas Grad", "https://webapp.pucrs.br/atas"],
+      ["Notas Pós", "https://webapp.pucrs.br/ataspos"],
+      ["PUC Carreiras", "https://portalvalorizza.pucrs.br/loginprofessor.aspx"],
+      ["SIPESQ", "https://webapp.pucrs.br/sipesq/"],
+      ["IC PUCRS", "https://webapp.pucrs.br/sibic/"],
+      ["Imp. 3213", "http://impressora.pucrs.br/SafePrint/Home/Login"],
+      ["Biblioteca", "https://biblioteca.pucrs.br/"]
+    ]],
+    ["General", [
+      ["Infra GAPH", "https://docs.google.com/spreadsheets/d/1nPdgHWzknhz_4Oo4QhBfJJk0Ty92fQj1oMrysL7bfqw/edit?gid=2082081337#gid=2082081337"],
+      ["GAPH‑L", "https://groups.google.com/g/gaph"],
+      ["H PPGCC", "frames/scholar.htm"],
+      ["Photos", "frames/FMfotos.html"]
     ]]
   ];
 
@@ -59,6 +78,15 @@
   fonts.rel = "stylesheet";
   fonts.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap";
   document.head.appendChild(fonts);
+
+  /* icone do site, se a pagina nao tiver o seu */
+  if (!document.querySelector('link[rel~="icon"]')) {
+    var icon = document.createElement("link");
+    icon.rel = "icon";
+    icon.type = "image/jpeg";
+    icon.href = "https://nsesd.pucrs.br/moraes/figs/fer_icon.jpg";
+    document.head.appendChild(icon);
+  }
 
   var CSS =
     ".gm-head{position:sticky;top:0;z-index:30;background:#0B2545;color:#fff;" +
@@ -81,7 +109,7 @@
     ".gm-menu{display:none;position:absolute;right:0;top:100%;min-width:220px;background:#fff;" +
       "border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.2);padding:6px 0}" +
     ".gm-dd.gm-open>.gm-menu{display:block}" +
-    "@media (hover:hover) and (min-width:701px){.gm-dd:hover>.gm-menu{display:block}}" +
+    "@media (hover:hover) and (min-width:961px){.gm-dd:hover>.gm-menu{display:block}}" +
     ".gm-head .gm-menu a,.gm-head .gm-menu a:visited{display:block;padding:8px 16px;color:#1E293B;" +
       "background:none;text-decoration:none;font-weight:400;font-size:15px}" +
     ".gm-head .gm-menu a:hover{background:#EEF4FB;color:#003366;text-decoration:none}" +
@@ -91,7 +119,7 @@
     ".gm-title{background:#fff;color:#0B2545;border-bottom:1px solid #E2E8F0;" +
       "font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:20px;line-height:1.25;" +
       "padding:12px 2.5%;text-align:left}" +
-    "@media (max-width:700px){" +
+    "@media (max-width:960px){" +
       ".gm-head-bar{flex-wrap:wrap}" +
       ".gm-toggle{display:block}" +
       ".gm-nav{display:none;flex-basis:100%;padding-bottom:8px}" +
