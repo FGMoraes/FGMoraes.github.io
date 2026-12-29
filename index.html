@@ -35,8 +35,7 @@
   /* cores do site */
   --primary:#003366;            /* azul escuro: titulos, destaques */
   --navy:#0B2545;               /* azul mais escuro: fundo do header e do rodape */
-  --secondary:#f0f4f8;          /* hover do menu */
-  --accent:#4a90e2;             /* links, h2, menu */
+  --accent:#4a90e2;             /* links, h2 */
   --text:#333;
   --wash:#f9f9f9;
   --border:#ddd;
@@ -197,67 +196,7 @@ a.stat:hover .stat-label{ color:var(--primary); text-decoration:underline; }
 .ext-links img:hover{ transform:scale(1.25); }
 
 /* =========================================================================
-   6. MENU PRINCIPAL (sticky + dropdown)
-   ========================================================================= */
-.main-nav{
-  position:sticky; top:0; z-index:999;
-  background:#fff;
-  border-bottom:1px solid var(--border);
-}
-.main-nav ul{
-  display:grid;
-  grid-template-columns:repeat(6,auto);
-  justify-content:center;
-  column-gap:1.5rem;
-  list-style:none;
-}
-.main-nav li{ position:relative; }
-.main-nav a,
-.main-nav span{
-  display:block;
-  padding:var(--space-2);
-  color:var(--accent);
-  font-weight:700;
-}
-.main-nav span:focus-visible{ outline:3px solid var(--accent); outline-offset:-3px; }
-
-/* botao hamburguer: so aparece em telas estreitas */
-.nav-toggle{
-  display:none;
-  width:100%;
-  padding:var(--space-2);
-  border:0;
-  background:none;
-  font:inherit; font-weight:700;
-  color:var(--accent);
-  text-align:left;
-  cursor:pointer;
-}
-
-.dropdown > span{ cursor:pointer; }
-.dropdown > span::after{ content:" ▼"; font-size:10pt; }
-.dropdown-content{
-  display:none;
-  position:absolute; inset-block-start:100%; z-index:200;
-  min-width:14rem;
-  background:#fff;
-  border:1px solid var(--border);
-  box-shadow:0 6px 14px rgba(0,0,0,.12);
-}
-.dropdown-content a{ padding:var(--space-3) var(--space-4); color:#000; font-weight:400; }
-
-/* aberto por clique/toque (classe controlada pelo script) */
-.dropdown-active .dropdown-content{ display:block; }
-.dropdown-active > span{ background:var(--secondary); }
-
-@media (hover:hover){
-  .main-nav li:hover > a,
-  .main-nav li:hover > span{ background:var(--secondary); }
-  .dropdown:hover .dropdown-content{ display:block; }
-}
-
-/* =========================================================================
-   7. CARTOES (About, Research, Repositories)
+   6. CARTOES (About, Research, Repositories)
    ========================================================================= */
 .card{
   position:relative; z-index:1;   /* abaixo do menu sticky */
@@ -303,7 +242,7 @@ ul.spaced li + li{ margin-top:var(--space-4); }
 }
 
 /* =========================================================================
-   8. PUBLICACOES SELECIONADAS
+   7. PUBLICACOES SELECIONADAS
    ========================================================================= */
 #selected-pubs{ font-family:var(--font-ui); }
 .pubs-bar{
@@ -347,7 +286,7 @@ ul.spaced li + li{ margin-top:var(--space-4); }
 }
 
 /* =========================================================================
-   9. NOTICIAS
+   8. NOTICIAS
    ========================================================================= */
 .news-list{
   flex:1 1 auto; min-width:0;
@@ -370,7 +309,7 @@ ul.spaced li + li{ margin-top:var(--space-4); }
 }
 
 /* =========================================================================
-   10. TELAS MENORES
+   9. TELAS MENORES
    ========================================================================= */
 /* <= 64rem: tablets */
 @media (max-width:64rem){
@@ -379,9 +318,6 @@ ul.spaced li + li{ margin-top:var(--space-4); }
   .grid.cols-4{ grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); }
 
   .site-header{ padding-block:var(--space-4); }
-
-  .main-nav ul{ grid-template-columns:repeat(4,auto); column-gap:1rem; }
-  .dropdown-content{ position:static; border:none; box-shadow:none; }
 }
 
 /* <= 48rem: celulares */
@@ -396,24 +332,6 @@ ul.spaced li + li{ margin-top:var(--space-4); }
 
   /* icones: 2 por linha */
   .ext-links{ grid-template-columns:repeat(2,1fr); width:100%; row-gap:var(--space-3); }
-
-  /* menu vertical, aberto pelo botao; submenus so por clique */
-  .nav-toggle{ display:block; }
-  .main-nav ul{ display:none; }
-  .main-nav.nav-open ul{
-    display:block;
-    max-height:70vh; overflow-y:auto;
-    border-top:1px solid var(--border);
-  }
-  .main-nav li{ border-bottom:1px solid #eee; }
-  .main-nav li:last-child{ border-bottom:0; }
-  .main-nav a,
-  .main-nav span{ padding:var(--space-3) var(--space-2); }
-  .main-nav .dropdown:hover > .dropdown-content{ display:none; }
-  .main-nav .dropdown.dropdown-active > .dropdown-content{ display:block; }
-  .dropdown-content{ min-width:0; background:var(--wash); }
-  .dropdown-content a{ padding-inline-start:var(--space-5); }
-
 }
 </style>
 
@@ -426,6 +344,7 @@ document.addEventListener("DOMContentLoaded", function () {
      Roda depois do nsesd.js, que ja converteu data-figs/data-fotos em
      href absolutos para nsesd.pucrs.br. */
   document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+    if (a.closest(".gm-head")) return;   // o menu.js ja define o target dos seus links
     a.setAttribute("target", "_blank");
     a.setAttribute("rel", "noopener");
   });
@@ -450,69 +369,14 @@ document.addEventListener("DOMContentLoaded", function () {
       pubRows.forEach(function (r) { r.hidden = !(f === "All" || r.dataset.tag === f); });
     });
   });
-
-  /* --- Menu: dropdowns e botao hamburguer -------------------------------- */
-  var nav       = document.querySelector(".main-nav");
-  var navToggle = document.querySelector(".nav-toggle");
-
-  function closeAllDropdowns() {
-    document.querySelectorAll(".main-nav .dropdown.dropdown-active").forEach(function (d) {
-      d.classList.remove("dropdown-active");
-      d.querySelector("span").setAttribute("aria-expanded", "false");
-    });
-  }
-
-  document.querySelectorAll(".main-nav .dropdown").forEach(function (dropdown) {
-    var trigger = dropdown.querySelector("span");
-    // o gatilho e um <span>: precisa de role/tabindex para foco e teclado
-    trigger.setAttribute("role", "button");
-    trigger.setAttribute("tabindex", "0");
-    trigger.setAttribute("aria-expanded", "false");
-
-    trigger.addEventListener("click", function (event) {
-      event.preventDefault();
-      var isActive = dropdown.classList.contains("dropdown-active");
-      closeAllDropdowns();
-      if (!isActive) {
-        dropdown.classList.add("dropdown-active");
-        trigger.setAttribute("aria-expanded", "true");
-      }
-    });
-    // Enter e espaco abrem/fecham, como num <button>
-    trigger.addEventListener("keydown", function (event) {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        trigger.click();
-      }
-    });
-  });
-
-  // Esc fecha o submenu e devolve o foco ao gatilho
-  document.addEventListener("keydown", function (event) {
-    if (event.key !== "Escape") return;
-    var open = document.querySelector(".main-nav .dropdown.dropdown-active");
-    closeAllDropdowns();
-    if (open) open.querySelector("span").focus();
-  });
-
-  navToggle.addEventListener("click", function () {
-    var isOpen = nav.classList.toggle("nav-open");
-    navToggle.setAttribute("aria-expanded", isOpen);
-    if (!isOpen) closeAllDropdowns();
-  });
-
-  // clique fora do menu fecha menu e submenus
-  document.addEventListener("click", function (event) {
-    if (event.target.closest(".main-nav")) return;
-    closeAllDropdowns();
-    nav.classList.remove("nav-open");
-    navToggle.setAttribute("aria-expanded", "false");
-  });
 });
 </script>
 </head>
 
 <body>
+
+<!-- Menu comum a todas as paginas: menu.js -->
+<script src="menu.js"></script>
 
 <!-- ======================= Header ======================= -->
 <header class="site-header">
@@ -555,67 +419,6 @@ document.addEventListener("DOMContentLoaded", function () {
       </ul>
     </div>
   </section>
-
-  <!-- ======================= Menu =======================
-       Ao mudar um item, mudar tambem a lista MENU do menu.js. -->
-  <nav class="main-nav" aria-label="Main">
-    <div class="container">
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">&#9776; Menu</button>
-      <ul id="nav-menu">
-        <li class="dropdown">
-          <span>Teaching</span>
-          <div class="dropdown-content">
-            <a href="microel/index.html">Microeletrônica</a>
-            <a href="FSD_alunos/index.html">FSD</a>
-            <a href="sichip/index.html">Sist. Int. Chip</a>
-          </div>
-        </li>
-        <li class="dropdown">
-          <span>Research</span>
-          <div class="dropdown-content">
-            <a href="http://dgp.cnpq.br/dgp/espelhogrupo/763059">GAPH group</a>
-            <a href="https://github.com/gaph-pucrs/RS5">RS5 processor</a>
-            <a href="https://github.com/gaph-pucrs/Memphis-V">Memphis-V</a>
-            <a href="hemps/memphis.html">Memphis</a>
-          </div>
-        </li>
-        <li class="dropdown">
-          <span>My citations</span>
-          <div class="dropdown-content">
-            <a href="https://orcid.org/0000-0001-6126-6847">ORCID</a>
-            <a href="https://scholar.google.com/citations?user=XNjum_8AAAAJ">Google Scholar</a>
-            <a href="https://dblp.org/pid/m/FernandoGehmMoraes.html">DBLP</a>
-            <a href="https://dl.acm.org/profile/81100359054">ACM Digital Library</a>
-            <a href="https://www.scopus.com/authid/detail.uri?authorId=7005891217">Scopus</a>
-          </div>
-        </li>
-        <li><a href="./frames/engcomp.html">Eng. Computação</a></li>
-        <li class="dropdown">
-          <span>Administrative</span>
-          <div class="dropdown-content">
-            <a href="https://moodle.pucrs.br/">MOODLE</a>
-            <a href="https://sarc.pucrs.br/Default/">SARC</a>
-            <a href="https://webapp.pucrs.br/atas">Notas Grad</a>
-            <a href="https://webapp.pucrs.br/ataspos">Notas Pós</a>
-            <a href="https://portalvalorizza.pucrs.br/loginprofessor.aspx">PUC Carreiras</a>
-            <a href="https://webapp.pucrs.br/sipesq/">SIPESQ</a>
-            <a href="https://webapp.pucrs.br/sibic/">IC PUCRS</a>
-            <a href="http://impressora.pucrs.br/SafePrint/Home/Login">Imp. 3213</a>
-            <a href="https://biblioteca.pucrs.br/">Biblioteca</a>
-          </div>
-        </li>
-        <li class="dropdown">
-          <span>General</span>
-          <div class="dropdown-content">
-            <a href="https://docs.google.com/spreadsheets/d/1nPdgHWzknhz_4Oo4QhBfJJk0Ty92fQj1oMrysL7bfqw/edit?gid=2082081337#gid=2082081337">Infra GAPH</a>
-            <a href="https://groups.google.com/g/gaph">GAPH‑L</a>
-            <a href="./frames/scholar.htm">H PPGCC</a>
-            <a href="./frames/FMfotos.html">Photos</a>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </nav>
 
   <!-- ======================= About Me ======================= -->
   <section id="about">

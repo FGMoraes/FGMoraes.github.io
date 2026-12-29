@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Gera pucrs/index.html: copia autocontida do index.html para o servidor da PUCRS.
 
-- nsesd.js e footer.js sao embutidos no proprio HTML;
+- nsesd.js, menu.js e footer.js sao embutidos no proprio HTML;
 - todo caminho relativo (img/, frames/, microel/, ...) vira link absoluto para
   o GitHub Pages (GH_BASE); PDFs, fotos e figuras continuam no nsesd (nsesd.js);
 - links para o GitHub abrem na mesma aba (como no site original).
 
-Uso: python3 make_pucrs.py      (rodar de novo sempre que o index.html mudar)
+Uso: python3 make_pucrs.py      (rodar de novo sempre que o index.html ou o menu.js mudar)
 """
 import re
 from pathlib import Path
@@ -40,13 +40,16 @@ html = re.sub(r'\b(src|href)=(["\'])([^"\']*)\2', absolutize, html)
 
 # 2) scripts externos -> embutidos
 html = html.replace(f'<script src="{GH_BASE}nsesd.js"></script>', inline_js("nsesd.js"), 1)
-html = html.replace(
-    f'<script src="{GH_BASE}footer.js"></script>',
-    inline_js("footer.js", ('var base = script ? script.src : document.baseURI;',
-                            f'var base = "{GH_BASE}footer.js";')),
-    1,
-)
-assert 'src="' + GH_BASE + 'nsesd.js"' not in html and 'src="' + GH_BASE + 'footer.js"' not in html
+for name in ("menu.js", "footer.js"):
+    tag = f'<script src="{GH_BASE}{name}"></script>'
+    assert tag in html, f"{name} nao encontrado no index.html"
+    html = html.replace(
+        tag,
+        inline_js(name, ('var base = script ? script.src : document.baseURI;',
+                         f'var base = "{GH_BASE}{name}";')),
+        1,
+    )
+assert f'src="{GH_BASE}nsesd.js"' not in html
 
 # 3) links para o proprio site (GitHub) nao abrem em outra aba
 old_sel = """document.querySelectorAll('a[href^="http"]')"""

@@ -10,7 +10,7 @@ sem etapa de build. Os scripts Python servem só para regenerar partes da págin
 |---|---|
 | `index.html` | Página principal (perfil, números em destaque, destaques, links). |
 | `nsesd.js` | Ponto **único** de configuração dos caminhos: PDFs, fotos e figuras ficam no servidor nsesd e são carregados por `load_paper()`, `load_tese()`, `load_photo()`, atributos `data-*` etc. |
-| `menu.js` | Barra de topo comum às páginas de `frames/` e das disciplinas (itens na lista `MENU`; ao mudar, ajustar também o menu do `index.html`). Insere também o ícone do site. |
+| `menu.js` | Menu único do site: barra de topo do `index.html`, das páginas de `frames/` e das disciplinas (itens na lista `MENU`; ao mudar, rodar `make_pucrs.py`). Insere também o ícone do site. |
 | `footer.js` | Rodapé comum (contato, endereço, data da última atualização). |
 | `estilo_disciplina.css` | Estilo comum das páginas de disciplinas (`microel/`, `FSD_alunos/`, `sichip/`), que também usam `menu.js` e `footer.js`. |
 | `img/` | Imagens usadas no `index.html` (fotos, banners, word cloud). |
@@ -45,12 +45,12 @@ Rodar depois de incluir artigo, tese, dissertação ou TCC em `frames/`.
 
 ### `make_pucrs.py` — versão para o servidor da PUCRS
 
-Gera `pucrs/index.html` a partir do `index.html`: embute `nsesd.js` e `footer.js`,
+Gera `pucrs/index.html` a partir do `index.html`: embute `nsesd.js`, `menu.js` e `footer.js`,
 troca caminhos relativos por links absolutos para o GitHub Pages e faz os links do
 próprio site abrirem na mesma aba.
 
 ```sh
-python3 make_pucrs.py             # rodar sempre que o index.html mudar
+python3 make_pucrs.py             # rodar sempre que o index.html ou o menu.js mudar
 ```
 
 ### `frames/fetch_citations.py` — contagem de citações

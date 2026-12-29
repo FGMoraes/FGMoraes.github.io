@@ -1,8 +1,9 @@
-/* menu.js - barra de topo comum das paginas de frames/ (substitui o antigo
- * menu_top.html, que era carregado num <object> de altura fixa).
+/* menu.js - menu unico do site: barra de topo do index.html, das paginas de
+ * frames/ e das disciplinas.
  *
  * Uso: primeira coisa dentro do <body>, com o titulo da pagina:
  *     <script src="../menu.js" data-title="Published Papers in Conferences"></script>
+ * Sem data-title (caso do index.html), aparece so a barra, sem a faixa de titulo.
  *
  * O script insere a barra no lugar onde esta (sem "piscar"), com o proprio
  * estilo (classes gm-head*), sem depender do pubs.css. A barra e' "sticky":
@@ -10,9 +11,9 @@
  * fica em --menu-h (usada pelo pubs.css nas ancoras e pela barra de filtros
  * do pub_conferences.html).
  *
- * Para mudar os itens do menu, edite a lista MENU abaixo e o menu do index.html,
- * que tem marcacao propria. O script tambem insere o icone do site (favicon)
- * nas paginas que nao o definem.
+ * Para mudar os itens do menu, edite so a lista MENU abaixo (e rode
+ * make_pucrs.py, que embute este arquivo em pucrs/index.html). O script tambem
+ * insere o icone do site (favicon) nas paginas que nao o definem.
  * Caminhos relativos sao relativos a raiz do site (onde esta este arquivo).
  */
 (function () {
@@ -27,9 +28,7 @@
     ]],
     ["Publications", [
       ["Journals",         "frames/pub_journals.html"],
-      ["Conferences",      "frames/pub_conferences.html"],
-      ["Research Reports", "frames/pub_reports.html"],
-      ["Monografias",      "frames/pub_monografias.html"]
+      ["Conferences",      "frames/pub_conferences.html"]
     ]],
     ["Advised", [
       ["Thesis (Ph.D.)",       "frames/adv_thesis.html"],
@@ -64,7 +63,9 @@
       ["Infra GAPH", "https://docs.google.com/spreadsheets/d/1nPdgHWzknhz_4Oo4QhBfJJk0Ty92fQj1oMrysL7bfqw/edit?gid=2082081337#gid=2082081337"],
       ["GAPH‑L", "https://groups.google.com/g/gaph"],
       ["H PPGCC", "frames/scholar.htm"],
-      ["Photos", "frames/FMfotos.html"]
+      ["Photos", "frames/FMfotos.html"],
+      ["Research Reports", "frames/pub_reports.html"],
+      ["Monografias", "frames/pub_monografias.html"]
     ]]
   ];
 

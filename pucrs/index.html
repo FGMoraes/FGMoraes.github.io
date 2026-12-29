@@ -144,8 +144,7 @@ document.addEventListener("DOMContentLoaded", function () {
   /* cores do site */
   --primary:#003366;            /* azul escuro: titulos, destaques */
   --navy:#0B2545;               /* azul mais escuro: fundo do header e do rodape */
-  --secondary:#f0f4f8;          /* hover do menu */
-  --accent:#4a90e2;             /* links, h2, menu */
+  --accent:#4a90e2;             /* links, h2 */
   --text:#333;
   --wash:#f9f9f9;
   --border:#ddd;
@@ -306,67 +305,7 @@ a.stat:hover .stat-label{ color:var(--primary); text-decoration:underline; }
 .ext-links img:hover{ transform:scale(1.25); }
 
 /* =========================================================================
-   6. MENU PRINCIPAL (sticky + dropdown)
-   ========================================================================= */
-.main-nav{
-  position:sticky; top:0; z-index:999;
-  background:#fff;
-  border-bottom:1px solid var(--border);
-}
-.main-nav ul{
-  display:grid;
-  grid-template-columns:repeat(6,auto);
-  justify-content:center;
-  column-gap:1.5rem;
-  list-style:none;
-}
-.main-nav li{ position:relative; }
-.main-nav a,
-.main-nav span{
-  display:block;
-  padding:var(--space-2);
-  color:var(--accent);
-  font-weight:700;
-}
-.main-nav span:focus-visible{ outline:3px solid var(--accent); outline-offset:-3px; }
-
-/* botao hamburguer: so aparece em telas estreitas */
-.nav-toggle{
-  display:none;
-  width:100%;
-  padding:var(--space-2);
-  border:0;
-  background:none;
-  font:inherit; font-weight:700;
-  color:var(--accent);
-  text-align:left;
-  cursor:pointer;
-}
-
-.dropdown > span{ cursor:pointer; }
-.dropdown > span::after{ content:" ▼"; font-size:10pt; }
-.dropdown-content{
-  display:none;
-  position:absolute; inset-block-start:100%; z-index:200;
-  min-width:14rem;
-  background:#fff;
-  border:1px solid var(--border);
-  box-shadow:0 6px 14px rgba(0,0,0,.12);
-}
-.dropdown-content a{ padding:var(--space-3) var(--space-4); color:#000; font-weight:400; }
-
-/* aberto por clique/toque (classe controlada pelo script) */
-.dropdown-active .dropdown-content{ display:block; }
-.dropdown-active > span{ background:var(--secondary); }
-
-@media (hover:hover){
-  .main-nav li:hover > a,
-  .main-nav li:hover > span{ background:var(--secondary); }
-  .dropdown:hover .dropdown-content{ display:block; }
-}
-
-/* =========================================================================
-   7. CARTOES (About, Research, Repositories)
+   6. CARTOES (About, Research, Repositories)
    ========================================================================= */
 .card{
   position:relative; z-index:1;   /* abaixo do menu sticky */
@@ -412,7 +351,7 @@ ul.spaced li + li{ margin-top:var(--space-4); }
 }
 
 /* =========================================================================
-   8. PUBLICACOES SELECIONADAS
+   7. PUBLICACOES SELECIONADAS
    ========================================================================= */
 #selected-pubs{ font-family:var(--font-ui); }
 .pubs-bar{
@@ -456,7 +395,7 @@ ul.spaced li + li{ margin-top:var(--space-4); }
 }
 
 /* =========================================================================
-   9. NOTICIAS
+   8. NOTICIAS
    ========================================================================= */
 .news-list{
   flex:1 1 auto; min-width:0;
@@ -479,7 +418,7 @@ ul.spaced li + li{ margin-top:var(--space-4); }
 }
 
 /* =========================================================================
-   10. TELAS MENORES
+   9. TELAS MENORES
    ========================================================================= */
 /* <= 64rem: tablets */
 @media (max-width:64rem){
@@ -488,9 +427,6 @@ ul.spaced li + li{ margin-top:var(--space-4); }
   .grid.cols-4{ grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); }
 
   .site-header{ padding-block:var(--space-4); }
-
-  .main-nav ul{ grid-template-columns:repeat(4,auto); column-gap:1rem; }
-  .dropdown-content{ position:static; border:none; box-shadow:none; }
 }
 
 /* <= 48rem: celulares */
@@ -505,24 +441,6 @@ ul.spaced li + li{ margin-top:var(--space-4); }
 
   /* icones: 2 por linha */
   .ext-links{ grid-template-columns:repeat(2,1fr); width:100%; row-gap:var(--space-3); }
-
-  /* menu vertical, aberto pelo botao; submenus so por clique */
-  .nav-toggle{ display:block; }
-  .main-nav ul{ display:none; }
-  .main-nav.nav-open ul{
-    display:block;
-    max-height:70vh; overflow-y:auto;
-    border-top:1px solid var(--border);
-  }
-  .main-nav li{ border-bottom:1px solid #eee; }
-  .main-nav li:last-child{ border-bottom:0; }
-  .main-nav a,
-  .main-nav span{ padding:var(--space-3) var(--space-2); }
-  .main-nav .dropdown:hover > .dropdown-content{ display:none; }
-  .main-nav .dropdown.dropdown-active > .dropdown-content{ display:block; }
-  .dropdown-content{ min-width:0; background:var(--wash); }
-  .dropdown-content a{ padding-inline-start:var(--space-5); }
-
 }
 </style>
 
@@ -535,6 +453,7 @@ document.addEventListener("DOMContentLoaded", function () {
      Roda depois do nsesd.js, que ja converteu data-figs/data-fotos em
      href absolutos para nsesd.pucrs.br. */
   document.querySelectorAll('a[href^="http"]:not([href^="https://fgmoraes.github.io/"])').forEach(function (a) {
+    if (a.closest(".gm-head")) return;   // o menu.js ja define o target dos seus links
     a.setAttribute("target", "_blank");
     a.setAttribute("rel", "noopener");
   });
@@ -559,69 +478,279 @@ document.addEventListener("DOMContentLoaded", function () {
       pubRows.forEach(function (r) { r.hidden = !(f === "All" || r.dataset.tag === f); });
     });
   });
-
-  /* --- Menu: dropdowns e botao hamburguer -------------------------------- */
-  var nav       = document.querySelector(".main-nav");
-  var navToggle = document.querySelector(".nav-toggle");
-
-  function closeAllDropdowns() {
-    document.querySelectorAll(".main-nav .dropdown.dropdown-active").forEach(function (d) {
-      d.classList.remove("dropdown-active");
-      d.querySelector("span").setAttribute("aria-expanded", "false");
-    });
-  }
-
-  document.querySelectorAll(".main-nav .dropdown").forEach(function (dropdown) {
-    var trigger = dropdown.querySelector("span");
-    // o gatilho e um <span>: precisa de role/tabindex para foco e teclado
-    trigger.setAttribute("role", "button");
-    trigger.setAttribute("tabindex", "0");
-    trigger.setAttribute("aria-expanded", "false");
-
-    trigger.addEventListener("click", function (event) {
-      event.preventDefault();
-      var isActive = dropdown.classList.contains("dropdown-active");
-      closeAllDropdowns();
-      if (!isActive) {
-        dropdown.classList.add("dropdown-active");
-        trigger.setAttribute("aria-expanded", "true");
-      }
-    });
-    // Enter e espaco abrem/fecham, como num <button>
-    trigger.addEventListener("keydown", function (event) {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        trigger.click();
-      }
-    });
-  });
-
-  // Esc fecha o submenu e devolve o foco ao gatilho
-  document.addEventListener("keydown", function (event) {
-    if (event.key !== "Escape") return;
-    var open = document.querySelector(".main-nav .dropdown.dropdown-active");
-    closeAllDropdowns();
-    if (open) open.querySelector("span").focus();
-  });
-
-  navToggle.addEventListener("click", function () {
-    var isOpen = nav.classList.toggle("nav-open");
-    navToggle.setAttribute("aria-expanded", isOpen);
-    if (!isOpen) closeAllDropdowns();
-  });
-
-  // clique fora do menu fecha menu e submenus
-  document.addEventListener("click", function (event) {
-    if (event.target.closest(".main-nav")) return;
-    closeAllDropdowns();
-    nav.classList.remove("nav-open");
-    navToggle.setAttribute("aria-expanded", "false");
-  });
 });
 </script>
 </head>
 
 <body>
+
+<!-- Menu comum a todas as paginas: menu.js -->
+<script>
+/* ---- menu.js (embutido por make_pucrs.py) ---- */
+/* menu.js - menu unico do site: barra de topo do index.html, das paginas de
+ * frames/ e das disciplinas.
+ *
+ * Uso: primeira coisa dentro do <body>, com o titulo da pagina:
+ *     <script src="../menu.js" data-title="Published Papers in Conferences"><\/script>
+ * Sem data-title (caso do index.html), aparece so a barra, sem a faixa de titulo.
+ *
+ * O script insere a barra no lugar onde esta (sem "piscar"), com o proprio
+ * estilo (classes gm-head*), sem depender do pubs.css. A barra e' "sticky":
+ * ocupa o seu espaco no fluxo e gruda no topo ao rolar. A altura real dela
+ * fica em --menu-h (usada pelo pubs.css nas ancoras e pela barra de filtros
+ * do pub_conferences.html).
+ *
+ * Para mudar os itens do menu, edite so a lista MENU abaixo (e rode
+ * make_pucrs.py, que embute este arquivo em pucrs/index.html). O script tambem
+ * insere o icone do site (favicon) nas paginas que nao o definem.
+ * Caminhos relativos sao relativos a raiz do site (onde esta este arquivo).
+ */
+(function () {
+  "use strict";
+
+  var MENU = [
+    ["Teaching", [
+      ["Microeletrônica",  "microel/index.html"],
+      ["FSD",              "FSD_alunos/index.html"],
+      ["Sist. Int. Chip",  "sichip/index.html"],
+      ["Eng. Computação",  "frames/engcomp.html"]
+    ]],
+    ["Publications", [
+      ["Journals",         "frames/pub_journals.html"],
+      ["Conferences",      "frames/pub_conferences.html"]
+    ]],
+    ["Advised", [
+      ["Thesis (Ph.D.)",       "frames/adv_thesis.html"],
+      ["Dissertations (M.Sc.)", "frames/adv_master.html"],
+      ["TCC (B.Sc.)",          "frames/adv_tcc.html"]
+    ]],
+    ["Research", [
+      ["GAPH group",    "http://dgp.cnpq.br/dgp/espelhogrupo/763059"],
+      ["RS5 processor", "https://github.com/gaph-pucrs/RS5"],
+      ["Memphis-V",     "https://github.com/gaph-pucrs/Memphis-V"],
+      ["Memphis",       "hemps/memphis.html"]
+    ]],
+    ["My citations", [
+      ["ORCID",          "https://orcid.org/0000-0001-6126-6847"],
+      ["Google Scholar", "https://scholar.google.com/citations?user=XNjum_8AAAAJ"],
+      ["DBLP",           "https://dblp.org/pid/m/FernandoGehmMoraes.html"],
+      ["ACM Digital Library", "https://dl.acm.org/profile/81100359054"],
+      ["Scopus",         "https://www.scopus.com/authid/detail.uri?authorId=7005891217"]
+    ]],
+    ["Administrative", [
+      ["MOODLE", "https://moodle.pucrs.br/"],
+      ["SARC", "https://sarc.pucrs.br/Default/"],
+      ["Notas Grad", "https://webapp.pucrs.br/atas"],
+      ["Notas Pós", "https://webapp.pucrs.br/ataspos"],
+      ["PUC Carreiras", "https://portalvalorizza.pucrs.br/loginprofessor.aspx"],
+      ["SIPESQ", "https://webapp.pucrs.br/sipesq/"],
+      ["IC PUCRS", "https://webapp.pucrs.br/sibic/"],
+      ["Imp. 3213", "http://impressora.pucrs.br/SafePrint/Home/Login"],
+      ["Biblioteca", "https://biblioteca.pucrs.br/"]
+    ]],
+    ["General", [
+      ["Infra GAPH", "https://docs.google.com/spreadsheets/d/1nPdgHWzknhz_4Oo4QhBfJJk0Ty92fQj1oMrysL7bfqw/edit?gid=2082081337#gid=2082081337"],
+      ["GAPH‑L", "https://groups.google.com/g/gaph"],
+      ["H PPGCC", "frames/scholar.htm"],
+      ["Photos", "frames/FMfotos.html"],
+      ["Research Reports", "frames/pub_reports.html"],
+      ["Monografias", "frames/pub_monografias.html"]
+    ]]
+  ];
+
+  var script = document.currentScript;
+  var base = "https://fgmoraes.github.io/menu.js";
+  var title = script ? script.getAttribute("data-title") || "" : "";
+  var here = location.href.split("#")[0].split("?")[0];
+
+  /* fontes do index (Inter + Space Grotesk); o rodape tambem aproveita */
+  var fonts = document.createElement("link");
+  fonts.rel = "stylesheet";
+  fonts.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap";
+  document.head.appendChild(fonts);
+
+  /* icone do site, se a pagina nao tiver o seu */
+  if (!document.querySelector('link[rel~="icon"]')) {
+    var icon = document.createElement("link");
+    icon.rel = "icon";
+    icon.type = "image/jpeg";
+    icon.href = "https://nsesd.pucrs.br/moraes/figs/fer_icon.jpg";
+    document.head.appendChild(icon);
+  }
+
+  var CSS =
+    ".gm-head{position:sticky;top:0;z-index:30;background:#0B2545;color:#fff;" +
+      "font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15px;line-height:1.4;" +
+      "box-shadow:0 2px 6px rgba(0,0,0,.25)}" +
+    ".gm-head *{box-sizing:border-box}" +
+    ".gm-head-bar{width:95%;margin:0 auto;display:flex;align-items:center;gap:8px 24px;min-height:52px}" +
+    ".gm-head .gm-brand,.gm-head .gm-brand:hover{display:flex;align-items:center;background:none;margin-right:auto}" +
+    ".gm-head .gm-brand img{display:block;width:28px;height:auto;border-radius:4px}" +
+    ".gm-head ul{list-style:none;margin:0;padding:0}" +
+    ".gm-head li{margin:0;font-size:inherit}" +
+    ".gm-nav>ul{display:flex;gap:4px}" +
+    ".gm-dd{position:relative}" +
+    ".gm-dd>button{font:inherit;font-weight:600;color:#CBD5E1;background:none;border:0;cursor:pointer;" +
+      "padding:14px 12px;border-radius:6px;white-space:nowrap}" +
+    ".gm-dd>button::after{content:' \\25BE';font-size:12px}" +
+    ".gm-dd>button:hover,.gm-dd.gm-open>button,.gm-dd.gm-here>button{color:#fff}" +
+    ".gm-dd.gm-here>button{box-shadow:inset 0 -3px 0 #4a90e2}" +
+    ".gm-dd>button:focus-visible{outline:3px solid #4a90e2;outline-offset:-3px}" +
+    ".gm-menu{display:none;position:absolute;right:0;top:100%;min-width:220px;background:#fff;" +
+      "border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.2);padding:6px 0}" +
+    ".gm-dd.gm-open>.gm-menu{display:block}" +
+    "@media (hover:hover) and (min-width:961px){.gm-dd:hover>.gm-menu{display:block}}" +
+    ".gm-head .gm-menu a,.gm-head .gm-menu a:visited{display:block;padding:8px 16px;color:#1E293B;" +
+      "background:none;text-decoration:none;font-weight:400;font-size:15px}" +
+    ".gm-head .gm-menu a:hover{background:#EEF4FB;color:#003366;text-decoration:none}" +
+    ".gm-head .gm-menu a[aria-current]{font-weight:600;color:#003366}" +
+    ".gm-toggle{display:none;font:inherit;font-size:22px;line-height:1;color:#fff;background:none;" +
+      "border:0;cursor:pointer;padding:10px 4px}" +
+    ".gm-title{background:#fff;color:#0B2545;border-bottom:1px solid #E2E8F0;" +
+      "font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:20px;line-height:1.25;" +
+      "padding:12px 2.5%;text-align:left}" +
+    "@media (max-width:960px){" +
+      ".gm-head-bar{flex-wrap:wrap}" +
+      ".gm-toggle{display:block}" +
+      ".gm-nav{display:none;flex-basis:100%;padding-bottom:8px}" +
+      ".gm-head.gm-nav-open .gm-nav{display:block}" +
+      ".gm-nav>ul{flex-direction:column;gap:0}" +
+      ".gm-dd>button{width:100%;text-align:left;padding:10px 4px}" +
+      ".gm-menu{position:static;box-shadow:none;border-radius:6px;margin:0 0 6px}" +
+      ".gm-title{font-size:17px;padding:10px 4%}" +
+    "}";
+
+  function build() {
+    var head = document.createElement("header");
+    head.className = "gm-head";
+
+    var bar = document.createElement("div");
+    bar.className = "gm-head-bar";
+
+    var brand = document.createElement("a");
+    brand.className = "gm-brand";
+    brand.href = new URL("index.html", base).href;
+    brand.title = "Home";
+    var home = document.createElement("img");
+    /* mesma casinha do menu antigo; DIR_FIGS vem do ../nsesd.js, quando carregado */
+    home.src = (typeof DIR_FIGS === "string" ? DIR_FIGS : "https://nsesd.pucrs.br/moraes/figs/") + "home.png";
+    home.alt = "Home";
+    home.width = 28;
+    home.height = 28;
+    brand.appendChild(home);
+    bar.appendChild(brand);
+
+    var toggle = document.createElement("button");
+    toggle.className = "gm-toggle";
+    toggle.type = "button";
+    toggle.setAttribute("aria-label", "Menu");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.textContent = "☰";
+    bar.appendChild(toggle);
+
+    var nav = document.createElement("nav");
+    nav.className = "gm-nav";
+    nav.setAttribute("aria-label", "Site");
+    var ul = document.createElement("ul");
+
+    MENU.forEach(function (group) {
+      var li = document.createElement("li");
+      li.className = "gm-dd";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = group[0];
+      btn.setAttribute("aria-expanded", "false");
+      li.appendChild(btn);
+
+      var sub = document.createElement("ul");
+      sub.className = "gm-menu";
+      group[1].forEach(function (item) {
+        var url = new URL(item[1], base);
+        var a = document.createElement("a");
+        a.href = url.href;
+        a.textContent = item[0];
+        if (url.origin !== new URL(base).origin) {
+          a.target = "_blank";
+          a.rel = "noopener";
+        }
+        if (url.href === here) {
+          a.setAttribute("aria-current", "page");
+          li.classList.add("gm-here");
+        }
+        var sli = document.createElement("li");
+        sli.appendChild(a);
+        sub.appendChild(sli);
+      });
+      li.appendChild(sub);
+      ul.appendChild(li);
+    });
+    nav.appendChild(ul);
+    bar.appendChild(nav);
+    head.appendChild(bar);
+
+    if (title) {
+      var t = document.createElement("div");
+      t.className = "gm-title";
+      t.textContent = title;
+      head.appendChild(t);
+    }
+    return head;
+  }
+
+  function closeAll(except) {
+    head.querySelectorAll(".gm-dd.gm-open").forEach(function (d) {
+      if (d !== except) {
+        d.classList.remove("gm-open");
+        d.firstChild.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  var style = document.createElement("style");
+  style.textContent = CSS;
+  document.head.appendChild(style);
+
+  var head = build();
+  if (script && script.parentNode && script.parentNode !== document.head) {
+    script.parentNode.insertBefore(head, script);
+  } else {
+    document.body.insertBefore(head, document.body.firstChild);
+  }
+
+  /* abre/fecha os menus por clique (toque) e pelo teclado */
+  head.querySelectorAll(".gm-dd > button").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var dd = btn.parentNode;
+      var open = !dd.classList.contains("gm-open");
+      closeAll(dd);
+      dd.classList.toggle("gm-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  });
+  head.querySelector(".gm-toggle").addEventListener("click", function (e) {
+    e.stopPropagation();
+    var open = head.classList.toggle("gm-nav-open");
+    this.setAttribute("aria-expanded", String(open));
+    if (!open) closeAll();
+  });
+  document.addEventListener("click", function (e) {
+    if (!head.contains(e.target)) closeAll();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeAll();
+  });
+
+  /* altura real da barra -> --menu-h (ancoras e barras "sticky" abaixo dela) */
+  function syncHeight() {
+    document.documentElement.style.setProperty("--menu-h", head.offsetHeight + "px");
+  }
+  syncHeight();
+  if (window.ResizeObserver) new ResizeObserver(syncHeight).observe(head);
+  else window.addEventListener("resize", syncHeight);
+})();
+
+</script>
 
 <!-- ======================= Header ======================= -->
 <header class="site-header">
@@ -664,67 +793,6 @@ document.addEventListener("DOMContentLoaded", function () {
       </ul>
     </div>
   </section>
-
-  <!-- ======================= Menu =======================
-       Ao mudar um item, mudar tambem a lista MENU do menu.js. -->
-  <nav class="main-nav" aria-label="Main">
-    <div class="container">
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">&#9776; Menu</button>
-      <ul id="nav-menu">
-        <li class="dropdown">
-          <span>Teaching</span>
-          <div class="dropdown-content">
-            <a href="https://fgmoraes.github.io/microel/index.html">Microeletrônica</a>
-            <a href="https://fgmoraes.github.io/FSD_alunos/index.html">FSD</a>
-            <a href="https://fgmoraes.github.io/sichip/index.html">Sist. Int. Chip</a>
-          </div>
-        </li>
-        <li class="dropdown">
-          <span>Research</span>
-          <div class="dropdown-content">
-            <a href="http://dgp.cnpq.br/dgp/espelhogrupo/763059">GAPH group</a>
-            <a href="https://github.com/gaph-pucrs/RS5">RS5 processor</a>
-            <a href="https://github.com/gaph-pucrs/Memphis-V">Memphis-V</a>
-            <a href="https://fgmoraes.github.io/hemps/memphis.html">Memphis</a>
-          </div>
-        </li>
-        <li class="dropdown">
-          <span>My citations</span>
-          <div class="dropdown-content">
-            <a href="https://orcid.org/0000-0001-6126-6847">ORCID</a>
-            <a href="https://scholar.google.com/citations?user=XNjum_8AAAAJ">Google Scholar</a>
-            <a href="https://dblp.org/pid/m/FernandoGehmMoraes.html">DBLP</a>
-            <a href="https://dl.acm.org/profile/81100359054">ACM Digital Library</a>
-            <a href="https://www.scopus.com/authid/detail.uri?authorId=7005891217">Scopus</a>
-          </div>
-        </li>
-        <li><a href="https://fgmoraes.github.io/frames/engcomp.html">Eng. Computação</a></li>
-        <li class="dropdown">
-          <span>Administrative</span>
-          <div class="dropdown-content">
-            <a href="https://moodle.pucrs.br/">MOODLE</a>
-            <a href="https://sarc.pucrs.br/Default/">SARC</a>
-            <a href="https://webapp.pucrs.br/atas">Notas Grad</a>
-            <a href="https://webapp.pucrs.br/ataspos">Notas Pós</a>
-            <a href="https://portalvalorizza.pucrs.br/loginprofessor.aspx">PUC Carreiras</a>
-            <a href="https://webapp.pucrs.br/sipesq/">SIPESQ</a>
-            <a href="https://webapp.pucrs.br/sibic/">IC PUCRS</a>
-            <a href="http://impressora.pucrs.br/SafePrint/Home/Login">Imp. 3213</a>
-            <a href="https://biblioteca.pucrs.br/">Biblioteca</a>
-          </div>
-        </li>
-        <li class="dropdown">
-          <span>General</span>
-          <div class="dropdown-content">
-            <a href="https://docs.google.com/spreadsheets/d/1nPdgHWzknhz_4Oo4QhBfJJk0Ty92fQj1oMrysL7bfqw/edit?gid=2082081337#gid=2082081337">Infra GAPH</a>
-            <a href="https://groups.google.com/g/gaph">GAPH‑L</a>
-            <a href="https://fgmoraes.github.io/frames/scholar.htm">H PPGCC</a>
-            <a href="https://fgmoraes.github.io/frames/FMfotos.html">Photos</a>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </nav>
 
   <!-- ======================= About Me ======================= -->
   <section id="about">
